@@ -1,0 +1,37 @@
+source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/mentasdk/menta-specs.git'
+source 'https://gitee.com/happytour/LYSpecs.git'
+
+platform :ios, '15.0'
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+project 'Runner', { 'Debug' => :debug, 'Profile' => :release, 'Release' => :release }
+def flutter_root
+  generated = File.expand_path(File.join('Flutter', 'Generated.xcconfig'), __dir__)
+  raise "Run flutter pub get first" unless File.exist?(generated)
+  File.foreach(generated) { |line| return line.split('=', 2).last.strip if line.start_with?('FLUTTER_ROOT=') }
+  raise 'FLUTTER_ROOT missing'
+end
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+flutter_ios_podfile_setup
+target 'Runner' do
+  flutter_install_all_ios_pods(__dir__)
+  # Source checkouts expose native Podspecs; pub distributions bundle their
+  # frameworks and must not also link separate native Pods.
+  sdk_root = File.join(__dir__, '.symlinks/plugins/tange_ads')
+  if File.file?(File.join(sdk_root, 'TangeAds.podspec'))
+    pod 'TangeServices', :path => '.symlinks/plugins/tange_ads'
+    pod 'TangeAds', :path => '.symlinks/plugins/tange_ads'
+  elsif !File.file?(File.join(sdk_root, 'distribution-manifest.json'))
+    raise 'Resolved tange_ads is neither a source checkout nor a published distribution'
+  end
+end
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+    target.build_configurations.each do |config|
+      # Vendor adapters expose x86_64 simulator slices and arm64
+      # device slices. Keep Apple Silicon simulator builds on x86_64.
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+    end
+  end
+end

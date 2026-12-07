@@ -1,0 +1,74 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+def demoAppId = providers.gradleProperty('demoApplicationId').getOrElse('com.tange365.icam365')
+def pushConfigPath = providers.environmentVariable('TANGE_DEMO_ALIYUN_EMAS_FILE').orNull
+def emas = pushConfigPath ? new groovy.json.JsonSlurper().parse(file(pushConfigPath)).config : [:]
+if (pushConfigPath && (emas['emas.packageName'] != demoAppId ||
+        !emas['emas.appKey'] || !emas['emas.appSecret'])) {
+    throw new GradleException('Provide an EMAS file matching the Demo application ID.')
+}
+def signingProperty = providers.gradleProperty('tangeDemoSigningProperties')
+def signingFile = rootProject.file(signingProperty
+    .getOrElse(new File(gradle.gradleUserHomeDir, 'tange/icam365-gg-signing.properties').absolutePath))
+def isICam365Package = demoAppId == 'com.tange365.icam365'
+// A configured iCam365 host must use the production certificate for both chinaMainland
+// and overseas, in debug and release. Public example builds without the private
+// signing properties keep using the normal Android debug certificate.
+def signAsICam365 = isICam365Package && signingFile.isFile()
+if (isICam365Package && (rootProject.ext.demoAdsChannel == 'overseas' || signingProperty.isPresent()) && !signingFile.isFile()) {
+    throw new GradleException("Provide iCam365 signing properties at ${signingFile} or set -PtangeDemoSigningProperties=<file>.")
+}
+
+android {
+    namespace = "com.tange365.icam365"
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    defaultConfig {
+        // Optional local test package, preserving an installed signed iCam365 app.
+        applicationId = demoAppId
+        minSdk = 24
+        targetSdk = 35
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        buildConfigField "String", "TANGE_ADS_CHANNEL", "\"${rootProject.ext.demoAdsChannel}\""
+        manifestPlaceholders["tangeAdMobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        manifestPlaceholders["demoPushKey"] = emas['emas.appKey'] ?: ''
+        manifestPlaceholders["demoPushSecret"] = emas['emas.appSecret'] ?: ''
+        buildConfigField 'boolean', 'DEMO_PUSH_CONFIGURED', pushConfigPath ? 'true' : 'false'
+    }
+    buildFeatures { buildConfig = true }
+    packaging { resources.excludes += ['META-INF/DEPENDENCIES', 'META-INF/INDEX.LIST', 'META-INF/io.netty.versions.properties', 'META-INF/*.kotlin_module'] }
+    if (signAsICam365) {
+        def credentials = new Properties()
+        signingFile.withInputStream { credentials.load(it) }
+        ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].each { name ->
+            if (!credentials.getProperty(name)) {
+                throw new GradleException("Missing ${name} in iCam365 signing properties.")
+            }
+        }
+        signingConfigs {
+            icam365 {
+                storeFile = signingFile.parentFile.toPath().resolve(credentials.getProperty('storeFile')).toFile()
+                storePassword = credentials.getProperty('storePassword')
+                keyAlias = credentials.getProperty('keyAlias')
+                keyPassword = credentials.getProperty('keyPassword')
+            }
+        }
+        buildTypes.configureEach { signingConfig = signingConfigs.icam365 }
+    } else {
+        buildTypes { release { signingConfig = signingConfigs.debug } }
+    }
+}
+flutter { source = "../.." }
+
+repositories { maven { url 'https://maven.aliyun.com/repository/public' } }
+dependencies {
+    implementation 'com.aliyun.ams:alicloud-android-push:3.10.1'
+    androidTestImplementation 'androidx.test:runner:1.2.0'
+}

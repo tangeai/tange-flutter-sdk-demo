@@ -1,0 +1,38 @@
+# Tange 广告 SDK Flutter 示例
+
+在 Android 和 iOS 上演示开屏、插屏、原生广告和激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.1-beta.1](https://pub.dev/packages/tange_ads/versions/0.4.1-beta.1)。
+
+## 运行
+
+使用 Flutter 3.27.4 / Dart 3.6.2 或兼容版本。Android 需要 JDK 17、Android SDK 36，iOS 需要 Xcode、CocoaPods 和 iOS 15 或更高版本。
+
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub lib test integration_test
+flutter test --no-pub
+flutter run
+```
+
+在 iOS 上首次运行前，从项目根目录执行 `(cd ios && pod install --deployment)`。安装到 iPhone 时，请在 Xcode 的 Runner target 中配置自己的签名团队和 Bundle ID。Android 如需独立的安装包名，可用 `ORG_GRADLE_PROJECT_demoApplicationId=com.example.adsdemo flutter run`。设备上的安装包名和广告后台登记的信息需要匹配。
+
+## 配置与演示
+
+首次启动后，在登录页右上角的应用配置中选择环境，填入已开通的 Tange App ID 和包名，使用该环境下的测试账号登录。源码中以 `YOUR_` 开头的值是占位符。广告演示页可填写自己的广告位；登录、设备列表和实际广告展示需要对应环境的账号、后台配置和可用素材。
+
+| 演示 | 源码入口 |
+| --- | --- |
+| 首次同意、会话恢复和登录 | [demo_host.dart](lib/app/demo_host.dart) |
+| 开屏、热启动和广告演示入口 | [ad_demo.dart](lib/ad_demo.dart) |
+| 插屏的加载、展示及关闭 | [interstitial_demo.dart](lib/interstitial_demo.dart) |
+| 设备列表中的原生广告及返回插屏 | [device_list_page.dart](lib/app/device_list_page.dart) |
+| 激励视频与奖励回调 | [reward_video_demo.dart](lib/reward_video_demo.dart) |
+
+在启动时传入 `--dart-define=TANGE_DEVICE_LIST_INTERSTITIAL_AD_ID=你的广告位` 可配置返回插屏。其他页面也可以在运行时填写广告位。设备列表底部横幅是否可见取决于 SDK 版本，当前固定版本会收起该入口。
+
+## 仓库维护
+
+本仓库供开发者下载和阅读示例。公司维护者负责更新官方版本，项目不接受外部代码提交。
+
+## 许可与品牌
+
+共享示例源自 Tange Flutter SDK 的 example 目录，随附[上游版权及许可声明](LICENSES/tange-example-BSD-3-Clause.txt)。SDK 与广告平台依赖按各自条款分发。iCam365 名称、图标与启动图为品牌素材。

@@ -1,0 +1,67 @@
+import groovy.json.JsonSlurper
+
+// Follow pub's actual resolution: local SDK in example/, hosted SDK in the
+// standalone Demo. Never infer a sibling checkout for a hosted dependency.
+def packageConfig = rootProject.file('../.dart_tool/package_config.json')
+if (!packageConfig.isFile()) throw new GradleException('Run flutter pub get first')
+def sdkPackage = new JsonSlurper().parse(packageConfig).packages.find { it.name == 'tange_ads' }
+if (sdkPackage == null) throw new GradleException('Resolved tange_ads dependency is missing')
+def sdkRoot = new File(packageConfig.toURI().resolve(sdkPackage.rootUri)).canonicalFile
+def sourceRepositories = new File(sdkRoot, 'native/android/repositories.gradle')
+def distributionFile = new File(sdkRoot, 'distribution-manifest.json')
+def requestedChannel = providers.gradleProperty('tangeAdsChannel')
+// Opt-in native SDK acceptance builds keep the standalone Demo on its hosted Flutter plugin.
+def nativeRepo = providers.gradleProperty('tangeAdsMavenRepo').orNull
+def packagedArtifact
+def localArtifact
+if (distributionFile.isFile()) {
+    def distribution = new JsonSlurper().parse(distributionFile)
+    // Already published Flutter packages record the earlier full / gg channel names.
+    def region = [full: 'chinaMainland', gg: 'overseas'].get(distribution.androidChannel, distribution.androidChannel)
+    def requested = requestedChannel.getOrElse(region)
+    if (requested != region) {
+        throw new GradleException("Published package fixes Android to ${region}; use the matching published package, or SDK example/ for local channel builds")
+    }
+    rootProject.ext.demoAdsChannel = requested
+    if (nativeRepo) {
+        def version = providers.gradleProperty('tangeAdsVersion').getOrElse(distribution.sdkVersion.versionName)
+        packagedArtifact = "com.tange.ai:shell_ad_${distribution.androidChannel}"
+        localArtifact = "com.tange.ai:shell_ad_${region}:${version}"
+    }
+} else if (!sourceRepositories.isFile()) {
+    throw new GradleException("Resolved SDK has neither bundled artifacts nor source repositories: ${sdkRoot}")
+} else {
+    rootProject.ext.demoAdsChannel = requestedChannel.getOrElse('chinaMainland')
+    rootProject.ext.tangeNativeSdkDir = new File(sdkRoot, 'native/android')
+}
+allprojects {
+    if (localArtifact) {
+        def sdkCheckout = providers.environmentVariable('TANGE_ADS_SDK_PATH').orNull
+        if (sdkCheckout) {
+            apply from: new File(sdkCheckout, 'native/android/repositories.gradle')
+        }
+        def sdkRepository = repositories.maven { url rootProject.uri(nativeRepo) }
+        repositories.exclusiveContent {
+            forRepositories(sdkRepository)
+            filter { includeGroup 'com.tange.ai' }
+        }
+        configurations.configureEach {
+            resolutionStrategy.dependencySubstitution {
+                substitute module(packagedArtifact) using module(localArtifact)
+            }
+        }
+    }
+    if (distributionFile.isFile()) {
+        // The published plugin registers its bundled and vendor repositories.
+        repositories { google(); mavenCentral() }
+    } else {
+        apply from: sourceRepositories
+    }
+    configurations.configureEach {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-android-extensions-runtime'
+    }
+}
+rootProject.buildDir = '../build'
+subprojects { project.buildDir = "${rootProject.buildDir}/${project.name}" }
+subprojects { project.evaluationDependsOn(':app') }
+tasks.register('clean', Delete) { delete rootProject.buildDir }

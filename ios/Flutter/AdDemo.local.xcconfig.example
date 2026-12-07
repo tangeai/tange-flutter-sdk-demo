@@ -1,0 +1,2 @@
+// Copy to AdDemo.local.xcconfig and keep the real value out of source control.
+GOOGLE_ADMOB_ID=your-ios-admob-app-id

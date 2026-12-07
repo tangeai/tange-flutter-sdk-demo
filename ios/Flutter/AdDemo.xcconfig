@@ -1,0 +1,7 @@
+// Google's public iOS sample app ID. Override locally for real-device testing.
+GOOGLE_ADMOB_ID=ca-app-pub-3940256099942544~1458002511
+EXCLUDED_ARCHS[sdk=iphonesimulator*]=arm64
+// Used only by Info-Internal.plist when a test device is explicitly provisioned.
+TANGE_ADS_TEST_SPLASH_NETWORK = gdt
+CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements
+#include? "AdDemo.local.xcconfig"
