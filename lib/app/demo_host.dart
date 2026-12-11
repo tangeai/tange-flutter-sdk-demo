@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:tange_ads/tange_ads.dart';
 
@@ -12,6 +13,7 @@ import 'device_api.dart';
 import 'demo_lifecycle_log.dart';
 import 'demo_routes.dart';
 import 'demo_push.dart';
+import 'launch_branding.dart';
 import 'login_credentials.dart';
 import 'login_account_store.dart';
 import 'login_page.dart';
@@ -75,6 +77,7 @@ class _HostGateState extends State<_HostGate> {
   DemoAppConfiguration? _configuration;
   HostSession? _session;
   bool _loading = true;
+  bool _launchImageRequested = false;
   bool _consent = false;
   bool _promptOpen = false;
   bool _autoLoggedIn = false;
@@ -94,6 +97,22 @@ class _HostGateState extends State<_HostGate> {
     super.initState();
     _push = DemoPush(widget.api);
     _restore();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final binding = WidgetsBinding.instance;
+    if (defaultTargetPlatform == TargetPlatform.iOS &&
+        !_launchImageRequested &&
+        !binding.firstFrameRasterized) {
+      _launchImageRequested = true;
+      // Keep the native launch image visible while Flutter decodes its copy.
+      binding.deferFirstFrame();
+      unawaited(precacheImage(
+              const AssetImage(AppLaunchBranding.backgroundAsset), context)
+          .whenComplete(binding.allowFirstFrame));
+    }
   }
 
   @override

@@ -74,7 +74,7 @@
 	<key>NSUserTrackingUsageDescription</key>
 	<string>允许访问广告标识符，以便在诊断工具中核对并复制 IDFA，用于在 TopOn 后台配置测试设备。</string>
 	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
+	<string>ICamLaunch</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>
