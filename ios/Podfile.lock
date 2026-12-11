@@ -1,98 +1,132 @@
 PODS:
-  - Ads-CN/BUAdLive (7.6.0.4)
-  - Ads-CN/BUAdLive-Framework (7.6.0.4):
-    - Ads-CN/BUAdLive
-    - BUTTSDKFramework/LivePull-Lite (= 1.48.2.3-premium)
-  - Ads-CN/BUAdSDK (7.6.0.4)
-  - Ads-CN/CSJMediation (7.6.0.4):
-    - Ads-CN/BUAdLive-Framework
-    - Ads-CN/CSJMediation-Only
-  - Ads-CN/CSJMediation-Only (7.6.0.4):
+  - Ads-CN/BUAdSDK (7.8.1.2)
+  - Ads-CN/CSJMediation-Only (7.8.1.2):
     - Ads-CN/BUAdSDK
-  - Ads-Global (8.0.0.8):
-    - Ads-Global/BUAdSDK (= 8.0.0.8)
-  - Ads-Global/BUAdSDK (8.0.0.8):
+  - Ads-Global (8.4.0.9):
+    - Ads-Global/BUAdSDK (= 8.4.0.9)
+  - Ads-Global/BUAdSDK (8.4.0.9):
     - Ads-Global/PangleSDK
     - Ads-Global/TikTokBusinessSDK
-  - Ads-Global/PangleSDK (8.0.0.8)
-  - Ads-Global/TikTokBusinessSDK (8.0.0.8)
-  - AnyThinkiOS (6.5.45):
-    - AnyThinkiOS/AnyThinkSDK (= 6.5.45)
-  - AnyThinkiOS/AnyThinkSDK (6.5.45)
-  - AnyThinkMediationAdmobAdapter (13.3.0.0):
-    - AnyThinkiOS (>= 6.4.94)
-    - Google-Mobile-Ads-SDK (= 13.3.0)
-  - AnyThinkMediationAdxSmartdigimktCNAdapter (6.5.75.6):
-    - AnyThinkiOS (>= 6.5.30)
-    - SmartdigimktCNSDK (= 6.5.75)
-  - AnyThinkMediationBaiduAdapter (10.032.1):
-    - AnyThinkiOS (>= 6.4.94)
-    - BaiduMobAdSDK (= 10.032)
-  - AnyThinkMediationBigoAdapter (5.1.1.0):
-    - AnyThinkiOS (>= 6.4.94)
-    - BigoADS (= 5.1.1)
-  - AnyThinkMediationGDTAdapter (4.15.90.0):
-    - AnyThinkiOS (>= 6.4.94)
-    - GDTMobSDK (= 4.15.90)
-  - AnyThinkMediationGromoreAdapter (7.6.0.4.0):
-    - Ads-CN/BUAdSDK (= 7.6.0.4)
-    - Ads-CN/CSJMediation (= 7.6.0.4)
-    - AnyThinkiOS (>= 6.4.94)
-  - AnyThinkMediationKuaiShouAdapter (5.4.10.1.0):
-    - AnyThinkiOS (>= 6.4.94)
-    - KSAdSDK (= 5.4.10.1)
-  - AnyThinkMediationMintegralAdapter (8.1.3.0):
-    - AnyThinkiOS (>= 6.4.94)
-    - MintegralAdSDK/All (= 8.1.3)
-  - AnyThinkMediationPangleAdapter (8.0.0.8.0):
-    - Ads-Global (= 8.0.0.8)
-    - AnyThinkiOS (>= 6.4.94)
-  - AnyThinkMediationTTAdapter_Mix (7.6.0.4.0):
-    - Ads-CN/BUAdSDK (= 7.6.0.4)
-    - Ads-CN/CSJMediation (= 7.6.0.4)
-    - AnyThinkiOS (>= 6.4.94)
-  - BaiduMobAdSDK (10.032)
-  - BigoADS (5.1.1)
-  - BUTTSDKFramework/Core (1.48.2.3-premium)
-  - BUTTSDKFramework/LiveBase (1.48.2.3-premium):
-    - BUTTSDKFramework/Core
-    - BUTTSDKFramework/Reachability
-  - BUTTSDKFramework/LivePlayer/Base (1.48.2.3-premium):
-    - BUTTSDKFramework/Core
-    - BUTTSDKFramework/LiveBase
-    - BUTTSDKFramework/LivePull-VolcLog
-    - BUTTSDKFramework/Reachability
-  - BUTTSDKFramework/LivePlayer/Lite (1.48.2.3-premium):
-    - BUTTSDKFramework/LivePlayer/Base
-    - BUTTSDKFramework/PlayerCore/LiveLite
-  - BUTTSDKFramework/LivePull-Lite (1.48.2.3-premium):
-    - BUTTSDKFramework/LivePlayer/Lite
-    - BUTTSDKFramework/Strategy/Lite
-  - BUTTSDKFramework/LivePull-VolcLog (1.48.2.3-premium):
-    - BUTTSDKFramework/VolcLog
-  - BUTTSDKFramework/PlayerCore/Base (1.48.2.3-premium):
-    - BUTTSDKFramework/Core
-  - BUTTSDKFramework/PlayerCore/LiveLite (1.48.2.3-premium):
-    - BUTTSDKFramework/PlayerCore/Base
-    - BUTTSDKFramework/TTFFmpeg/LiveLite
-  - BUTTSDKFramework/Reachability (1.48.2.3-premium)
-  - BUTTSDKFramework/Strategy/Core (1.48.2.3-premium):
-    - BUTTSDKFramework/LiveBase
-    - BUTTSDKFramework/Reachability
-  - BUTTSDKFramework/Strategy/Lite (1.48.2.3-premium):
-    - BUTTSDKFramework/LivePlayer/Lite
-    - BUTTSDKFramework/Strategy/Core
-  - BUTTSDKFramework/TTFFmpeg/LiveLite (1.48.2.3-premium)
-  - BUTTSDKFramework/VolcLog (1.48.2.3-premium)
+  - Ads-Global/PangleSDK (8.4.0.9)
+  - Ads-Global/TikTokBusinessSDK (8.4.0.9)
+  - AdWangMaiSDK (8.1.0.1):
+    - AdWangMaiSDK/AdSDk (= 8.1.0.1)
+  - AdWangMaiSDK/AdSDk (8.1.0.1)
+  - AnyThinkiOS (6.5.85):
+    - AnyThinkiOS/AnyThinkSDK (= 6.5.85)
+  - AnyThinkiOS/AnyThinkSDK (6.5.85)
+  - AnyThinkLeyoAdapter (1.7.5)
+  - AnyThinkMediationAdmobAdapter (13.13.0.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - Google-Mobile-Ads-SDK (= 13.13.0)
+  - AnyThinkMediationAdxSmartdigimktCNAdapter (6.5.90.2.2):
+    - AnyThinkiOS (>= 6.5.60)
+    - SmartdigimktCNSDK (= 6.5.90)
+  - AnyThinkMediationApplovinAdapter (13.7.0.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - AppLovinSDK (= 13.7.0)
+  - AnyThinkMediationBaiduAdapter (10.070.2.1):
+    - AnyThinkiOS (>= 6.5.60)
+    - BaiduMobAdSDK (= 10.070)
+  - AnyThinkMediationBeiZiAdapter (5.5.7.6.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - BeiZiSDK-iOS/BeiZiSDK-iOS (= 5.5.7.6)
+  - AnyThinkMediationBigoAdapter (6.1.0.2.1):
+    - AnyThinkiOS (>= 6.5.60)
+    - BigoADS (= 6.1.0)
+  - AnyThinkMediationFacebookAdapter (6.22.0.2.2):
+    - AnyThinkiOS (>= 6.5.60)
+    - FBAudienceNetwork (= 6.22.0)
+  - AnyThinkMediationGDTAdapter (4.16.12.2.2):
+    - AnyThinkiOS (>= 6.5.60)
+    - GDTMobSDK (= 4.16.12)
+  - AnyThinkMediationGromoreAdapter (7.8.1.2.2.1):
+    - Ads-CN/BUAdSDK (= 7.8.1.2)
+    - Ads-CN/CSJMediation-Only (= 7.8.1.2)
+    - AnyThinkiOS (>= 6.5.60)
+  - AnyThinkMediationInmobiAdapter (11.5.0.2.1):
+    - AnyThinkiOS (>= 6.5.60)
+    - InMobiSDK (= 11.5.0)
+  - AnyThinkMediationKuaiShouAdapter (5.9.10.1.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - KSAdSDK (= 5.9.10.1)
+  - AnyThinkMediationMintegralAdapter (8.1.6.2.1):
+    - AnyThinkiOS (>= 6.5.60)
+    - MintegralAdSDK/All (= 8.1.6)
+  - AnyThinkMediationMSAdapter (3.0.19.0.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - MSMobAdSDKv3 (= 3.0.19.0)
+  - AnyThinkMediationPangleAdapter (8.4.0.9.2.0):
+    - Ads-Global (= 8.4.0.9)
+    - AnyThinkiOS (>= 6.5.60)
+  - AnyThinkMediationQMAdapter (1.9.4.1.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - QuMengAdSDK (= 1.9.4.1)
+  - AnyThinkMediationTTAdapter_Mix (7.8.1.2.2.1):
+    - Ads-CN/BUAdSDK (= 7.8.1.2)
+    - Ads-CN/CSJMediation-Only (= 7.8.1.2)
+    - AnyThinkiOS (>= 6.5.60)
+  - AnyThinkMediationVungleAdapter (7.8.0.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - VungleAds (= 7.8.0)
+  - AnyThinkMediationYFAdapter (6.1.2.0.2)
+  - AnyThinkMediationZYAdapter (2.6.11.19.2.0):
+    - AnyThinkiOS (>= 6.5.60)
+    - OctopusSDK (= 2.6.11.19)
+  - AnyThinkPTGAdSDKAdapter (1.2.3):
+    - AnyThinkiOS (>= 6.5.34)
+    - PTGAdFramework (>= 2.3.11)
+  - AppLovinSDK (13.7.0)
+  - ATMentaCNAdapter (7.06.08):
+    - AnyThinkiOS
+    - AnyThinkMediationAdxSmartdigimktCNAdapter
+    - MentaUnifiedSDK (>= 7.06.08)
+    - MentaVlionAdapter (>= 7.06.08)
+    - MentaVlionBaseSDK (>= 7.06.08)
+    - MentaVlionSDK (>= 7.06.08)
+  - ATMUBiXMAdapter (6.5.85.0):
+    - AnyThinkiOS (~> 6.5.85)
+    - UBiXMediationSDK (= 2.13.2)
+    - UBiXMUBiXAdapter (= 2.12.1.0)
+  - BaiduMobAdSDK (10.070)
+  - BeiZi-Adapter-TopOn (5.5.6.0):
+    - AnyThinkiOS
+    - BeiZiSDK-iOS/BeiZiSDK-iOS
+  - BeiZiSDK-iOS/BeiZiSDK-iOS (5.5.7.6)
+  - BigoADS (6.1.0)
+  - FBAudienceNetwork (6.22.0)
   - Flutter (1.0.0)
-  - GDTMobSDK (4.15.90)
-  - Google-Mobile-Ads-SDK (13.3.0):
+  - GDTMobSDK (4.16.12)
+  - Google-Mobile-Ads-SDK (13.13.0):
     - GoogleUserMessagingPlatform (>= 1.1)
   - GoogleUserMessagingPlatform (3.1.0)
+  - InMobiSDK (11.5.0)
   - integration_test (0.0.1):
     - Flutter
-  - KSAdSDK (5.4.10.1)
-  - MintegralAdSDK/All (8.1.3):
+  - KSAdSDK (5.9.10.1)
+  - LYAdSDK (3.1.10)
+  - LYAdSDKAdapterForKS (3.2.5)
+  - MentaBaseGlobal (1.0.38)
+  - MentaKSAdapter (7.06.08):
+    - KSAdSDK
+    - MentaUnifiedSDK (= 7.06.08)
+  - MentaMediationGlobal (1.0.38):
+    - MentaBaseGlobal (~> 1.0.38)
+  - MentaUnifiedSDK (7.06.08):
+    - MentaVlionBaseSDK (= 7.06.08)
+  - MentaVlionAdapter (7.06.08):
+    - MentaUnifiedSDK (= 7.06.08)
+    - MentaVlionBaseSDK (= 7.06.08)
+    - MentaVlionSDK (= 7.06.08)
+  - MentaVlionBaseSDK (7.06.08)
+  - MentaVlionGlobal (1.0.38):
+    - MentaBaseGlobal (~> 1.0.38)
+  - MentaVlionGlobalAdapter (1.0.38):
+    - MentaMediationGlobal (~> 1.0.38)
+    - MentaVlionGlobal (~> 1.0.38)
+  - MentaVlionSDK (7.06.08):
+    - MentaVlionBaseSDK (= 7.06.08)
+  - MintegralAdSDK/All (8.1.6):
     - MintegralAdSDK/BannerAd
     - MintegralAdSDK/BidNativeAd
     - MintegralAdSDK/InterstitialVideoAd
@@ -101,41 +135,107 @@ PODS:
     - MintegralAdSDK/NewInterstitialAd
     - MintegralAdSDK/RewardVideoAd
     - MintegralAdSDK/SplashAd
-  - MintegralAdSDK/BannerAd (8.1.3):
+  - MintegralAdSDK/BannerAd (8.1.6):
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/BidNativeAd (8.1.3):
+  - MintegralAdSDK/BidNativeAd (8.1.6):
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/InterstitialVideoAd (8.1.3):
+  - MintegralAdSDK/InterstitialVideoAd (8.1.6):
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/NativeAd (8.1.3)
-  - MintegralAdSDK/NativeAdvancedAd (8.1.3):
+  - MintegralAdSDK/NativeAd (8.1.6)
+  - MintegralAdSDK/NativeAdvancedAd (8.1.6):
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/NewInterstitialAd (8.1.3):
+  - MintegralAdSDK/NewInterstitialAd (8.1.6):
     - MintegralAdSDK/InterstitialVideoAd
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/RewardVideoAd (8.1.3):
+  - MintegralAdSDK/RewardVideoAd (8.1.6):
     - MintegralAdSDK/NativeAd
-  - MintegralAdSDK/SplashAd (8.1.3):
+  - MintegralAdSDK/SplashAd (8.1.6):
     - MintegralAdSDK/NativeAd
+  - MMTopOnAdapter (2.1.5):
+    - MMTopOnAdapter/AdSDk (= 2.1.5)
+  - MMTopOnAdapter/AdSDk (2.1.5):
+    - AdWangMaiSDK (= 8.1.0.1)
+    - AnyThinkiOS (= 6.5.85)
+  - MSMobAdSDKv3 (3.0.19.0):
+    - MSMobAdSDKv3/MS (= 3.0.19.0)
+  - MSMobAdSDKv3/Minimal (3.0.19.0)
+  - MSMobAdSDKv3/MS (3.0.19.0):
+    - MSMobAdSDKv3/Minimal
+    - MSMobAdSDKv3/MSIDFALib
+    - MSMobAdSDKv3/MSMotion
+  - MSMobAdSDKv3/MSIDFALib (3.0.19.0)
+  - MSMobAdSDKv3/MSMotion (3.0.19.0)
+  - OctopusSDK (2.6.11.19):
+    - OctopusSDK/OctopusBaseSDK (= 2.6.11.19)
+  - OctopusSDK/OctopusBaseSDK (2.6.11.19)
+  - PTGAdFramework (3.0.29)
+  - PTGOneAdSDK (1.0.9)
+  - QuMengAdSDK (1.9.4.1)
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
-  - SmartdigimktCNSDK (6.5.75)
-  - tange_ads (0.4.1-beta.1):
-    - AnyThinkiOS (= 6.5.45)
-    - AnyThinkMediationAdmobAdapter (= 13.3.0.0)
-    - AnyThinkMediationAdxSmartdigimktCNAdapter (= 6.5.75.6)
-    - AnyThinkMediationBaiduAdapter (= 10.032.1)
-    - AnyThinkMediationBigoAdapter (= 5.1.1.0)
-    - AnyThinkMediationGDTAdapter (= 4.15.90.0)
-    - AnyThinkMediationGromoreAdapter (= 7.6.0.4.0)
-    - AnyThinkMediationKuaiShouAdapter (= 5.4.10.1.0)
-    - AnyThinkMediationMintegralAdapter (= 8.1.3.0)
-    - AnyThinkMediationPangleAdapter (= 8.0.0.8.0)
-    - AnyThinkMediationTTAdapter_Mix (= 7.6.0.4.0)
+  - SmartdigimktCNSDK (6.5.90)
+  - tange_ads (0.4.1):
+    - AdWangMaiSDK (= 8.1.0.1)
+    - AnyThinkiOS (= 6.5.85)
+    - AnyThinkLeyoAdapter (= 1.7.5)
+    - AnyThinkMediationAdmobAdapter (= 13.13.0.2.0)
+    - AnyThinkMediationAdxSmartdigimktCNAdapter (= 6.5.90.2.2)
+    - AnyThinkMediationApplovinAdapter (= 13.7.0.2.0)
+    - AnyThinkMediationBaiduAdapter (= 10.070.2.1)
+    - AnyThinkMediationBeiZiAdapter (= 5.5.7.6.2.0)
+    - AnyThinkMediationBigoAdapter (= 6.1.0.2.1)
+    - AnyThinkMediationFacebookAdapter (= 6.22.0.2.2)
+    - AnyThinkMediationGDTAdapter (= 4.16.12.2.2)
+    - AnyThinkMediationGromoreAdapter (= 7.8.1.2.2.1)
+    - AnyThinkMediationInmobiAdapter (= 11.5.0.2.1)
+    - AnyThinkMediationKuaiShouAdapter (= 5.9.10.1.2.0)
+    - AnyThinkMediationMintegralAdapter (= 8.1.6.2.1)
+    - AnyThinkMediationMSAdapter (= 3.0.19.0.2.0)
+    - AnyThinkMediationPangleAdapter (= 8.4.0.9.2.0)
+    - AnyThinkMediationQMAdapter (= 1.9.4.1.2.0)
+    - AnyThinkMediationTTAdapter_Mix (= 7.8.1.2.2.1)
+    - AnyThinkMediationVungleAdapter (= 7.8.0.2.0)
+    - AnyThinkMediationYFAdapter (= 6.1.2.0.2)
+    - AnyThinkMediationZYAdapter (= 2.6.11.19.2.0)
+    - AnyThinkPTGAdSDKAdapter (= 1.2.3)
+    - ATMentaCNAdapter (= 7.06.08)
+    - ATMUBiXMAdapter (= 6.5.85.0)
+    - BeiZi-Adapter-TopOn (= 5.5.6.0)
     - Flutter
+    - LYAdSDK (= 3.1.10)
+    - LYAdSDKAdapterForKS (= 3.2.5)
+    - MentaBaseGlobal (= 1.0.38)
+    - MentaKSAdapter (= 7.06.08)
+    - MentaMediationGlobal (= 1.0.38)
+    - MentaUnifiedSDK (= 7.06.08)
+    - MentaVlionAdapter (= 7.06.08)
+    - MentaVlionBaseSDK (= 7.06.08)
+    - MentaVlionGlobal (= 1.0.38)
+    - MentaVlionGlobalAdapter (= 1.0.38)
+    - MentaVlionSDK (= 7.06.08)
+    - MMTopOnAdapter (= 2.1.5)
+    - PTGAdFramework (= 3.0.29)
+    - PTGOneAdSDK (= 1.0.9)
+    - UBiXMediationSDK (= 2.13.2)
+    - UBiXMUBiXAdapter (= 2.12.1.0)
+    - WechatOpenSDK-XCFramework (= 2.0.4)
+    - YFAdsSDK/YFAdsSDK (= 6.1.6.0)
+  - UBiXDaq (2.8.1)
+  - UBiXMediationSDK (2.13.2):
+    - UBiXDaq
+  - UBiXMerakSDK (2.12.1):
+    - UBiXDaq (~> 2.8.1)
+  - UBiXMUBiXAdapter (2.12.1.0):
+    - UBiXMediationSDK
+    - UBiXMerakSDK (= 2.12.1)
   - url_launcher_ios (0.0.1):
     - Flutter
+  - VungleAds (7.8.0)
+  - WechatOpenSDK-XCFramework (2.0.4)
+  - YFAdsSDK/YFAdsSDK (6.1.6.0):
+    - YFAdsSDK/YFAdsSubstrate
+  - YFAdsSDK/YFAdsSubstrate (6.1.6.0)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
@@ -145,29 +245,73 @@ DEPENDENCIES:
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
 
 SPEC REPOS:
-  trunk:
+  https://gitee.com/happytour/LYSpecs.git:
+    - AnyThinkLeyoAdapter
+  https://github.com/CocoaPods/Specs.git:
     - Ads-CN
     - Ads-Global
+    - AdWangMaiSDK
     - AnyThinkiOS
     - AnyThinkMediationAdmobAdapter
     - AnyThinkMediationAdxSmartdigimktCNAdapter
+    - AnyThinkMediationApplovinAdapter
     - AnyThinkMediationBaiduAdapter
+    - AnyThinkMediationBeiZiAdapter
     - AnyThinkMediationBigoAdapter
+    - AnyThinkMediationFacebookAdapter
     - AnyThinkMediationGDTAdapter
     - AnyThinkMediationGromoreAdapter
+    - AnyThinkMediationInmobiAdapter
     - AnyThinkMediationKuaiShouAdapter
     - AnyThinkMediationMintegralAdapter
+    - AnyThinkMediationMSAdapter
     - AnyThinkMediationPangleAdapter
+    - AnyThinkMediationQMAdapter
     - AnyThinkMediationTTAdapter_Mix
+    - AnyThinkMediationVungleAdapter
+    - AnyThinkMediationYFAdapter
+    - AnyThinkMediationZYAdapter
+    - AnyThinkPTGAdSDKAdapter
+    - AppLovinSDK
+    - ATMUBiXMAdapter
     - BaiduMobAdSDK
+    - BeiZi-Adapter-TopOn
+    - BeiZiSDK-iOS
     - BigoADS
-    - BUTTSDKFramework
+    - FBAudienceNetwork
     - GDTMobSDK
     - Google-Mobile-Ads-SDK
     - GoogleUserMessagingPlatform
+    - InMobiSDK
     - KSAdSDK
+    - LYAdSDK
+    - LYAdSDKAdapterForKS
+    - MentaBaseGlobal
+    - MentaKSAdapter
+    - MentaMediationGlobal
+    - MentaUnifiedSDK
+    - MentaVlionAdapter
+    - MentaVlionBaseSDK
+    - MentaVlionGlobal
+    - MentaVlionGlobalAdapter
+    - MentaVlionSDK
     - MintegralAdSDK
+    - MMTopOnAdapter
+    - MSMobAdSDKv3
+    - OctopusSDK
+    - PTGAdFramework
+    - PTGOneAdSDK
+    - QuMengAdSDK
     - SmartdigimktCNSDK
+    - UBiXDaq
+    - UBiXMediationSDK
+    - UBiXMerakSDK
+    - UBiXMUBiXAdapter
+    - VungleAds
+    - WechatOpenSDK-XCFramework
+    - YFAdsSDK
+  https://github.com/mentasdk/menta-specs.git:
+    - ATMentaCNAdapter
 
 EXTERNAL SOURCES:
   Flutter:
@@ -182,33 +326,75 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/url_launcher_ios/ios"
 
 SPEC CHECKSUMS:
-  Ads-CN: 6bfc5a80f72a8fa723bb8d0941c84bcc03a5c088
-  Ads-Global: 904013bf759e375525233ffaf0e0e73273bccca7
-  AnyThinkiOS: 4875280dea716818a21079683288dd56d8237e0f
-  AnyThinkMediationAdmobAdapter: 6452ff48129c0e69433e33b1561a9a1427e419d5
-  AnyThinkMediationAdxSmartdigimktCNAdapter: 0f7f93e9f2ed625de7befd463b31f0a8df6efb60
-  AnyThinkMediationBaiduAdapter: 9eb7e4bab3e9e26f03bee77921783ce345616ca9
-  AnyThinkMediationBigoAdapter: 47d350d48d6f912b2139485ff47814f6aad5cbab
-  AnyThinkMediationGDTAdapter: 7cbc46cabf677366eabfd3a0670f1099118e9c7a
-  AnyThinkMediationGromoreAdapter: 6f6971bdf2e3c5358795925de55848959b9f80f5
-  AnyThinkMediationKuaiShouAdapter: 6a18e7c8a8462f4c1ff23fcf88e88d04a70cafec
-  AnyThinkMediationMintegralAdapter: 02b1e9d63be22120bcc0cae51a15d56c261a34c7
-  AnyThinkMediationPangleAdapter: c06d457a535cca1cf8942eff1fc94cb9fa8d5b60
-  AnyThinkMediationTTAdapter_Mix: 5e35aa74104d6d5b9e6d9734668e9fce43b33f48
-  BaiduMobAdSDK: d8f9357d5d1842b4def0370d94e8ad1e1ac2c370
-  BigoADS: fc9d3b5ec3af9235178ff98bd2129b5139f2c175
-  BUTTSDKFramework: 34f8f8d541da07e79e9c479eb71336d1e4d90fdd
+  Ads-CN: 4f3e7117494c84728842351bb2cc485a576a730b
+  Ads-Global: 9ac1c6c8caa37246e7b0eb53f4c96de524e9b66a
+  AdWangMaiSDK: e811e6a68087cbec0782c6cff8c8685e5fd4da6f
+  AnyThinkiOS: 81ced607d0d765ed532cb58506541bde32199af1
+  AnyThinkLeyoAdapter: 6c0b31d2990c8cff92096d4ee9953f8c8c9ea3a4
+  AnyThinkMediationAdmobAdapter: 6692c02f06d57a9749b9d35547524955a7f9753f
+  AnyThinkMediationAdxSmartdigimktCNAdapter: 879720831867c89ae14f463f442972fa23f19719
+  AnyThinkMediationApplovinAdapter: 3e08cad43fcf3ff97e494017e9d604ed46ac7332
+  AnyThinkMediationBaiduAdapter: bc4718e0a5b26fd47348573c8f50a76ff35ba985
+  AnyThinkMediationBeiZiAdapter: f4dd9a1c2bec8c847c2a3d331df8c6bf832c2b30
+  AnyThinkMediationBigoAdapter: 308ef3a500e2a4ea8e05fc55e499d64a3219e640
+  AnyThinkMediationFacebookAdapter: cc2f1e3704ced4b3361775c0f3043076e3689b87
+  AnyThinkMediationGDTAdapter: 4fe8bd8e022ed40200c788b478be6146126f513e
+  AnyThinkMediationGromoreAdapter: b37b52d1c5c30218e37fb1e8a6fe26822985c282
+  AnyThinkMediationInmobiAdapter: b21b1183c4d81122c02c9fe943371581885c3519
+  AnyThinkMediationKuaiShouAdapter: 0eb6b33e782127a771f7fe03a4b03bd2a0b64627
+  AnyThinkMediationMintegralAdapter: 2149f8624d7d3be674942364b1c3ab4da6823069
+  AnyThinkMediationMSAdapter: ce5296425db22c39e8a5bb345eb35cce1ca0f147
+  AnyThinkMediationPangleAdapter: 4b8ece83096de62e97e735dc6a3e71eb242a4ba9
+  AnyThinkMediationQMAdapter: 227da44505f1c44a8cef59b38653cf1ba2e72a13
+  AnyThinkMediationTTAdapter_Mix: 186991b69f38a433a2538155f1c4b28ee9d957f5
+  AnyThinkMediationVungleAdapter: 60d11c4096ee6ecdf0d968242e2edad01f7c229b
+  AnyThinkMediationYFAdapter: 5c3d1149f9878667a5ab9a426f996480c1c4efe0
+  AnyThinkMediationZYAdapter: f68cc64db8f61dad854858d0e2ed092f37c28a81
+  AnyThinkPTGAdSDKAdapter: c0dba8aea0472469c0e71469f531cab8d9dd0443
+  AppLovinSDK: 6013e6a087e21ff44c0894eca29345cfddb8506d
+  ATMentaCNAdapter: 1aab0d9f3d0894f66636d925e5b696118fabdd8e
+  ATMUBiXMAdapter: 0f6c7808d4b58e200e8095d0be1bd9586bb42708
+  BaiduMobAdSDK: dd3996c626351cbab803f3f778578b3f534a6951
+  BeiZi-Adapter-TopOn: 14d3b55560bf1d6ebce1216c5c6ccaac684c3f0d
+  BeiZiSDK-iOS: f6234d34a2fc9e57ab61b7c51c9c280e4281f5bf
+  BigoADS: 77e52c0881e33b1edd4893c40c7c0d118f06d88c
+  FBAudienceNetwork: b05c65487114aa3bf3a68e865c60937a9fb03b69
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  GDTMobSDK: fdec348687362cf20effb182286a5d1fbd3e8467
-  Google-Mobile-Ads-SDK: 7692126a35ed859f20635af281c50a2162be8bea
+  GDTMobSDK: 1e7818880063ba81fa87762c01cfcfb99779ee06
+  Google-Mobile-Ads-SDK: 868e0a62cf09e990ce7ac0a593072857a1ba83a3
   GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
+  InMobiSDK: ee7350ea87b96ace338bf4443a0fcb8f9b7b0af3
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  KSAdSDK: 81517aad7b5f0d668c62e65be59b6fef0bbd9980
-  MintegralAdSDK: 0858525ba50c372960c98cd0151921d69907d08d
+  KSAdSDK: 9f7889f13a5a44162512a379503dff989e0302e6
+  LYAdSDK: c14e89cce11434843563c560420d63655280cac2
+  LYAdSDKAdapterForKS: f1242b7142fbb61b1cb51d95e131fe4f5d1be97b
+  MentaBaseGlobal: 243d928a9dba4b861647cd9bb0fc095feb5f8b50
+  MentaKSAdapter: c8594b6374076cc8eb507d23e3bfd0f420da6117
+  MentaMediationGlobal: f6b5f2ac8ee77f34d13bedaa8392b33d525bd94d
+  MentaUnifiedSDK: 98eb5f7b9b3ff00fd0503266d1d36a500944153f
+  MentaVlionAdapter: 8894037770edfca4d6909c0a10d8d0f52844e922
+  MentaVlionBaseSDK: 62588e3ea3587bd074f85c474a0729becda6809c
+  MentaVlionGlobal: 145b7f79d82dea856d630822bc881c6f2b4b3c80
+  MentaVlionGlobalAdapter: c054c43d95a5a7b7a1976ee94e25f05d1fc77655
+  MentaVlionSDK: f37437eb93921fc97c36b2b39640b34d45f29d61
+  MintegralAdSDK: b8fbfe18eacde1eb4f5c0e388c3769503ed5d4fa
+  MMTopOnAdapter: 06b5680187e89d3a18ffeab10d32256063de53b9
+  MSMobAdSDKv3: b81fefbeb8421baa251710210fdb784cdb853e1e
+  OctopusSDK: 91364474dcbd2cbdd432d7f3aff2029db3b202ae
+  PTGAdFramework: 17d99a48464c11d3436d91c4b2602b7b1ec09cce
+  PTGOneAdSDK: 41967ddec42778d4b01f97047654aeeb1744b3b1
+  QuMengAdSDK: 5b06e1c55468c8f9bf1a93c17f02e7a1c227e89d
   shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
-  SmartdigimktCNSDK: 15879642ea422f46aadd2af9ddce32cbc50e942c
-  tange_ads: e3b420aa7209c99051629f400ebfc61dd670c9e8
+  SmartdigimktCNSDK: 9defdfd702aa860dadeac51f91e8cbfcbee8b8d8
+  tange_ads: c58e1773d97024fb53f526c7c23e6d3ac7e99569
+  UBiXDaq: 437b1beac8b7fed0a639e77ba0fae7adc9390285
+  UBiXMediationSDK: 41898b46d9e5f42ed6e87ae95d18e8bf1bfab891
+  UBiXMerakSDK: a571927268cc489d76fdc17dd84cb90d8da666a1
+  UBiXMUBiXAdapter: 8a9bd971dbe18b2fc1d91dc8746b4cc3abd01c53
   url_launcher_ios: 694010445543906933d732453a59da0a173ae33d
+  VungleAds: ae45e67efc4930498b5ce0f6bd635a33fb5ff397
+  WechatOpenSDK-XCFramework: 36fb2bea0754266c17184adf4963d7e6ff98b69f
+  YFAdsSDK: b291961db0eafca206783df50e67af459d1651a2
 
 PODFILE CHECKSUM: 04188460833d1107c041325c11d8edf3f904c9c5
 

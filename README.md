@@ -1,6 +1,6 @@
 # Tange 广告 SDK Flutter 示例
 
-在 Android 和 iOS 上演示开屏、插屏、原生广告和激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.1-beta.1](https://pub.dev/packages/tange_ads/versions/0.4.1-beta.1)。
+在 Android 和 iOS 上演示开屏、插屏、原生广告和激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.1](https://pub.dev/packages/tange_ads/versions/0.4.1)。
 
 ## 运行
 
@@ -27,7 +27,7 @@ flutter run
 | 设备列表中的原生广告及返回插屏 | [device_list_page.dart](lib/app/device_list_page.dart) |
 | 激励视频与奖励回调 | [reward_video_demo.dart](lib/reward_video_demo.dart) |
 
-在启动时传入 `--dart-define=TANGE_DEVICE_LIST_INTERSTITIAL_AD_ID=你的广告位` 可配置返回插屏。其他页面也可以在运行时填写广告位。设备列表底部横幅是否可见取决于 SDK 版本，当前固定版本会收起该入口。
+在启动时传入 `--dart-define=TANGE_DEVICE_LIST_INTERSTITIAL_AD_ID=你的广告位` 可配置返回插屏。其他页面也可以在运行时填写广告位。设备列表底部横幅使用 SDK 的横幅接口。
 
 ## 仓库维护
 
@@ -36,3 +36,22 @@ flutter run
 ## 许可与品牌
 
 共享示例源自 Tange Flutter SDK 的 example 目录，随附[上游版权及许可声明](LICENSES/tange-example-BSD-3-Clause.txt)。SDK 与广告平台依赖按各自条款分发。iCam365 名称、图标与启动图为品牌素材。
+
+## 两个地区的 Release 构建
+
+根目录使用 pub.dev 的 `tange_ads 0.4.1`。运行以下命令生成国内 APK 和 iOS App。
+
+```sh
+PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile
+flutter build apk --release --no-shrink --no-pub
+flutter build ios --release --no-pub
+```
+
+海外版在新目录中生成，使用相同版本的 `tange_ads_overseas`。iOS 使用两种分发共用的原生框架。TikTokBusinessSDK 的交易接口需要 iOS 18.4 或更高版本 SDK 的 StoreKit 链接声明。为 iPhone 安装包配置自己的签名团队与描述文件。
+
+```sh
+python3 tool/prepare_overseas.py build/overseas
+cd build/overseas
+PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile
+flutter build apk --release --no-shrink --no-pub
+```
