@@ -43,7 +43,7 @@ flutter run
 
 ```sh
 PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile
-flutter build apk --release --no-shrink --no-pub
+ORG_GRADLE_PROJECT_shrink=false flutter build apk --release --no-pub
 flutter build ios --release --no-pub
 ```
 
@@ -53,5 +53,5 @@ flutter build ios --release --no-pub
 python3 tool/prepare_overseas.py build/overseas
 cd build/overseas
 PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile
-flutter build apk --release --no-shrink --no-pub
+ORG_GRADLE_PROJECT_shrink=false flutter build apk --release --no-pub
 ```
