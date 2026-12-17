@@ -1,0 +1,14 @@
+{
+  "version": "0.4.3-beta.1",
+  "nativeVersion": "1.0.2-beta.1",
+  "archives": {
+    "chinaMainland": {
+      "url": "https://pub.dev/api/archives/tange_ads-0.4.3-beta.1.tar.gz",
+      "sha256": "7f56cf5c2ea7f89650f087549aeb975f4fc476a5f63961255485a58b87b0637e"
+    },
+    "overseas": {
+      "url": "https://pub.dev/api/archives/tange_ads_overseas-0.4.3-beta.1.tar.gz",
+      "sha256": "6ec605d7b54bbe9825524a10da5aefb182dfed7f1aa380e8cca98b637e3508cd"
+    }
+  }
+}

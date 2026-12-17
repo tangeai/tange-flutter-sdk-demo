@@ -513,7 +513,7 @@ void main() {
     await tester.tap(find.text('测试环境'));
     await tester.pumpAndSettle();
     expect(find.byType(AdConfigCacheSection), findsNothing);
-    await tester.enterText(find.byType(TextField).first, ' YOUR_TEST_APP_ID ');
+    await tester.enterText(find.byType(TextField).first, ' 1553153 ');
     await tester.ensureVisible(find.text('保存配置'));
     await tester.tap(find.text('保存配置'));
     await tester.pumpAndSettle();

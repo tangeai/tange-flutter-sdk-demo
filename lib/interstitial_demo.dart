@@ -30,10 +30,13 @@ class _InterstitialDemoPageState extends State<InterstitialDemoPage> {
     TangeInterstitialController? request;
     try {
       request = _controller ??=
-          TangeInterstitialController(placementId: _placement.text);
+          TangeAds.createInterstitial(placementId: _placement.text);
       if (autoShow) _displayPending = true;
       _log(autoShow ? '加载后展示：复用缓存或等待在途请求' : '只预加载，不展示');
-      final result = await request.load(autoShow: autoShow);
+      final result = autoShow
+          ? await TangeAds.showInterstitial(request)
+          : await TangeAds.loadInterstitial(request);
+      if (!mounted || !identical(_controller, request)) return;
       if (autoShow && identical(_controller, request)) _displayPending = false;
       _log('${result.reason} · 已曝光=${result.shown} ${result.message ?? ''}');
     } on Object catch (error) {
@@ -45,7 +48,7 @@ class _InterstitialDemoPageState extends State<InterstitialDemoPage> {
   Future<void> _release() async {
     final old = _controller;
     _controller = null;
-    await old?.dispose();
+    if (old != null) await TangeAds.releaseInterstitial(old);
     if (_controller == null) _displayPending = false;
     _log('已释放，可修改广告 ID');
   }
@@ -62,7 +65,8 @@ class _InterstitialDemoPageState extends State<InterstitialDemoPage> {
     await Navigator.of(context).push<void>(MaterialPageRoute(
       builder: (_) => Scaffold(
         appBar: AppBar(title: const Text('设备预览示例')),
-        body: const Center(child: Text('返回设备列表时，调用 autoShow=true。')),
+        body:
+            const Center(child: Text('返回设备列表时，调用 TangeAds.showInterstitial。')),
       ),
     ));
     if (mounted) await _load(true);
@@ -72,7 +76,8 @@ class _InterstitialDemoPageState extends State<InterstitialDemoPage> {
   void dispose() {
     final controller = _controller;
     if (controller != null) {
-      unawaited(controller.dispose().catchError((Object _) {}));
+      unawaited(
+          TangeAds.releaseInterstitial(controller).catchError((Object _) {}));
     }
     _placement.dispose();
     super.dispose();
@@ -94,7 +99,9 @@ class _InterstitialDemoPageState extends State<InterstitialDemoPage> {
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('加载成功后立即展示'),
-            subtitle: Text(_autoShow ? 'autoShow=true' : 'autoShow=false：只预加载'),
+            subtitle: Text(_autoShow
+                ? 'TangeAds.showInterstitial'
+                : 'TangeAds.loadInterstitial：只预加载'),
             value: _autoShow,
             onChanged: (value) => setState(() => _autoShow = value),
           ),

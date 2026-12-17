@@ -1,0 +1,21 @@
+pluginManagement {
+    // Match the source application's R8 override for Kotlin 2.3 and current ad binaries.
+    buildscript {
+        repositories { mavenCentral(); maven { url 'https://storage.googleapis.com/r8-releases/raw' } }
+        dependencies { classpath 'com.android.tools:r8:8.13.19' }
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'org.jetbrains.kotlin.android') useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:${requested.version}")
+        }
+    }
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'tange-native-android-demo'
+include ':app'

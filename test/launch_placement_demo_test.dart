@@ -1,10 +1,10 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tange_ads/tange_ads.dart';
-import 'package:tange_ads_example/app/local_demo_ads.dart';
 import 'package:tange_ads_example/launch_placement_demo.dart';
 
 void main() {
@@ -19,7 +19,7 @@ void main() {
     requests.clear();
     enabled = true;
     messenger.setMockMethodCallHandler(
-        LocalDemoAds.channel, (_) async => enabled);
+        DemoHostChannels.localAds, (_) async => enabled);
     messenger.setMockMethodCallHandler(SystemChannels.platform_views,
         (call) async => call.method == 'create' ? 1 : null);
     messenger.setMockMethodCallHandler(TangeAds.channel, (call) async {
@@ -33,7 +33,7 @@ void main() {
     });
   });
   tearDown(() {
-    messenger.setMockMethodCallHandler(LocalDemoAds.channel, null);
+    messenger.setMockMethodCallHandler(DemoHostChannels.localAds, null);
     messenger.setMockMethodCallHandler(SystemChannels.platform_views, null);
     messenger.setMockMethodCallHandler(TangeAds.channel, null);
   });

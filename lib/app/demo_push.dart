@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import '../platform/demo_host_channels.dart';
 import 'package:flutter/widgets.dart';
 import 'package:tange_ads/tange_ads.dart';
 
@@ -11,12 +12,9 @@ import 'auth_api.dart';
 class DemoPush with WidgetsBindingObserver {
   DemoPush(this.api) {
     WidgetsBinding.instance.addObserver(this);
-    _channel.setMethodCallHandler((call) async {
-      if (call.method == 'registrationChanged') refresh();
-    });
+    DemoHostChannels.listenForPushChanges(refresh);
   }
 
-  static const _channel = MethodChannel('com.tange365.icam365/demo_push');
   final IcamAuthApi api;
   HostSession? _session;
   (String, String, bool?)? _bound;
@@ -51,8 +49,7 @@ class DemoPush with WidgetsBindingObserver {
         final session = _session;
         if (session == null) break;
         try {
-          final data = await _channel
-              .invokeMapMethod<String, dynamic>('register')
+          final data = await DemoHostChannels.registerPush()
               .timeout(const Duration(seconds: 30));
           if (!identical(session, _session) || data == null) continue;
           final id = data['id'];
@@ -97,6 +94,6 @@ class DemoPush with WidgetsBindingObserver {
     _session = null;
     _retry?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    _channel.setMethodCallHandler(null);
+    DemoHostChannels.listenForPushChanges(null);
   }
 }

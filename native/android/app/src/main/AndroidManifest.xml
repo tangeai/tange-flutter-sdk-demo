@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:name=".DemoApplication" tools:replace="android:label,android:allowBackup" android:label="Tange 广告 SDK Demo" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".hotstart.DemoHotStartAdActivity" android:theme="@style/DemoLaunchTheme" android:exported="false" />
+        <activity android:name=".hotstart.HotStartDemoActivity" android:exported="false" />
+        <activity android:name=".hotstart.HotStartBlockedDemoActivity" android:exported="false" />
+        <activity android:name=".AdFormatActivity" android:exported="false" />
+        <activity android:name=".AdDemoActivity" android:exported="false" />
+        <activity android:name=".AppAdConfigDemoActivity" android:exported="false" />
+        <activity android:name=".AppConfigurationActivity" android:exported="false" />
+        <activity android:name=".scenes.ScenarioHubActivity" android:exported="false" />
+        <activity android:name=".scenes.StartupSceneActivity" android:exported="false" />
+        <activity android:name=".scenes.SdkLaunchDemoActivity" android:theme="@style/DemoLaunchTheme" android:exported="false" />
+        <activity android:name=".scenes.DeviceSceneActivity" android:exported="false" />
+        <activity android:name=".scenes.PreviewSceneActivity" android:exported="false" />
+        <activity android:name=".scenes.PreviewFullscreenSceneActivity" android:exported="false" />
+        <activity android:name=".scenes.MessageSceneActivity" android:exported="false" />
+        <activity android:name=".scenes.RewardPlaybackSceneActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".startup.DemoLaunchActivity" android:theme="@style/DemoLaunchTheme" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

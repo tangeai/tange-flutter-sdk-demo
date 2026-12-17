@@ -14,12 +14,9 @@ Future<void> main() async {
   runApp(const DemoHostApp());
 }
 
-// The recording switch is SDK-owned. This compatibility call keeps the
-// standalone Demo runnable with a hosted SDK released before the API existed.
 Future<void> _enableDemoImpressionRecording() async {
   try {
-    await TangeAds.channel.invokeMethod<void>(
-        'setAdImpressionRecordingEnabled', {'enabled': true});
+    await TangeAds.setAdImpressionRecordingEnabled(true);
   } on MissingPluginException {
     return;
   } on PlatformException catch (error) {

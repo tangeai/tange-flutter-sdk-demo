@@ -19,7 +19,7 @@ extension DemoApiEnvironmentDetails on DemoApiEnvironment {
 
   String get defaultAppId => switch (this) {
         DemoApiEnvironment.production => 'YOUR_PRODUCTION_APP_ID',
-        DemoApiEnvironment.test => 'YOUR_TEST_APP_ID',
+        DemoApiEnvironment.test => '1553153',
       };
 }
 

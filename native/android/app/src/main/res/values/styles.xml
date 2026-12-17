@@ -1,0 +1,15 @@
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorAccent">#156B63</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F3F7F6</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+    <style name="DemoLaunchTheme" parent="Theme.TangeAd.Launch">
+        <item name="tangeAdLaunchBackground">@drawable/demo_launch_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#D5ECE8</item>
+        <item name="android:navigationBarColor">#F4F8E8</item>
+    </style>
+</resources>

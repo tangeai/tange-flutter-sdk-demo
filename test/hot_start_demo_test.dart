@@ -1,3 +1,4 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -27,8 +28,7 @@ Future<void> withDemo(
   });
   messenger.setMockMethodCallHandler(
       const MethodChannel('com.tange.ads/hot_start'), (call) async => null);
-  messenger.setMockMethodCallHandler(DemoBackgroundNavigation.channel,
-      (call) async {
+  messenger.setMockMethodCallHandler(DemoHostChannels.navigation, (call) async {
     calls.add(call);
     return backgroundSuccess;
   });
@@ -42,7 +42,7 @@ Future<void> withDemo(
     messenger.setMockMethodCallHandler(TangeAds.channel, null);
     messenger.setMockMethodCallHandler(
         const MethodChannel('com.tange.ads/hot_start'), null);
-    messenger.setMockMethodCallHandler(DemoBackgroundNavigation.channel, null);
+    messenger.setMockMethodCallHandler(DemoHostChannels.navigation, null);
     debugDefaultTargetPlatformOverride = null;
   }
 }

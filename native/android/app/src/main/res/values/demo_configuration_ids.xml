@@ -1,0 +1,7 @@
+<resources>
+    <item name="demo_environment_test" type="id" />
+    <item name="demo_environment_production" type="id" />
+    <item name="demo_app_id" type="id" />
+    <item name="demo_package_name" type="id" />
+    <item name="demo_save_configuration" type="id" />
+</resources>

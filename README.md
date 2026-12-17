@@ -1,8 +1,14 @@
-# Tange 广告 SDK Flutter 示例
+# Tange 广告 SDK 示例
 
-在 Android 和 iOS 上演示开屏、插屏、原生广告和激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.1](https://pub.dev/packages/tange_ads/versions/0.4.1)。
+在 Android 和 iOS 上演示开屏、插屏、原生广告、横幅和海外激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.3-beta.1](https://pub.dev/packages/tange_ads/versions/0.4.3-beta.1)。
 
-## 运行
+## 选择接入方式
+
+Flutter 使用根目录工程。原生客户可直接打开 [Android 和 iOS 示例](native/README.md)，先执行 `python3 native/prepare.py` 获取原生依赖。三端使用相同的 `TangeAds` 方法名。
+
+默认测试 App ID 为 `1553153`，包名为 `com.tange365.icam365`。同包名的示例无法并存，请先检查测试设备已有的应用。
+
+## 运行 Flutter 示例
 
 使用 Flutter 3.27.4 / Dart 3.6.2 或兼容版本。Android 需要 JDK 17、Android SDK 36，iOS 需要 Xcode、CocoaPods 和 iOS 15 或更高版本。
 
@@ -27,7 +33,16 @@ flutter run
 | 设备列表中的原生广告及返回插屏 | [device_list_page.dart](lib/app/device_list_page.dart) |
 | 激励视频与奖励回调 | [reward_video_demo.dart](lib/reward_video_demo.dart) |
 
-在启动时传入 `--dart-define=TANGE_DEVICE_LIST_INTERSTITIAL_AD_ID=你的广告位` 可配置返回插屏。其他页面也可以在运行时填写广告位。设备列表底部横幅使用 SDK 的横幅接口。
+第二、第三原生页共用一个业务广告位。请在 `flutter run` 或 `flutter build apk` 时传入当前应用和环境下已启用的业务广告位 ID。仅填写 App ID 和包名时，这些页面仍会使用占位符。
+
+```sh
+flutter run \
+  --dart-define=TANGE_ALTERNATE_NATIVE_AD_ID=你的原生广告位 \
+  --dart-define=TANGE_DEVICE_LIST_INTERSTITIAL_AD_ID=你的设备返回插屏广告位 \
+  --dart-define=TANGE_INTERSTITIAL_AD_ID=你的演示页插屏广告位
+```
+
+插屏及激励视频演示页也支持在运行时填写广告位。设备列表底部横幅使用 SDK 的横幅接口。
 
 ## 仓库维护
 
@@ -39,7 +54,7 @@ flutter run
 
 ## 两个地区的 Release 构建
 
-根目录使用 pub.dev 的 `tange_ads 0.4.1`。运行以下命令生成国内 APK 和 iOS App。
+根目录使用 pub.dev 的 `tange_ads 0.4.3-beta.1`。运行以下命令生成国内 APK 和 iOS App。
 
 ```sh
 PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile

@@ -2,20 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'platform/demo_host_channels.dart';
 import 'package:tange_ads/tange_ads.dart';
-
-/// App navigation only; foreground detection and ad lifetime remain in the SDK.
-class DemoBackgroundNavigation {
-  static const channel = MethodChannel('com.tange365.icam365/demo_navigation');
-
-  static Future<void> moveToBackground() async {
-    if (await channel.invokeMethod<bool>('moveToBackground') != true) {
-      throw PlatformException(
-          code: 'background_failed', message: '未能切到后台，请按 Home 或上滑回到桌面');
-    }
-  }
-}
 
 class HotStartDemoPage extends StatefulWidget {
   const HotStartDemoPage({super.key});
@@ -65,7 +53,7 @@ class _HotStartDemoPageState extends State<HotStartDemoPage> {
   Future<void> _backgroundDemo() => _run(() async {
         _log('热启已开启：在后台等待至少 3 秒，再手动返回本应用查看广告。');
         if (_canBackground) {
-          await DemoBackgroundNavigation.moveToBackground();
+          await DemoHostChannels.moveToBackground();
         } else if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('热启已开启。请上滑回到桌面或按 Home，等待至少 3 秒后再返回。'),

@@ -1,0 +1,9 @@
+source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/mentasdk/menta-specs.git'
+source 'https://gitee.com/happytour/LYSpecs.git'
+
+platform :ios, '15.0'
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+target 'TangeNativeDemo' do
+  pod 'TangeNativeBinary', :path => '../../.sdk/ios'
+end

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import '../platform/demo_host_channels.dart';
 import 'package:tange_ads/tange_ads.dart';
 
 /// Completes configuration cleanup, then restarts without a confirmation page.
@@ -38,8 +38,7 @@ class _ConfigurationRestartPageState extends State<ConfigurationRestartPage> {
           source: 'FlutterDemo/Startup');
       if (!mounted) return;
       if (defaultTargetPlatform == TargetPlatform.android) {
-        await const MethodChannel('com.tange365.icam365/demo_navigation')
-            .invokeMethod<void>('restartApp');
+        await DemoHostChannels.restartApp();
         if (mounted) setState(() => _busy = false);
       } else {
         await TangeAds.resetForConfigurationChange();

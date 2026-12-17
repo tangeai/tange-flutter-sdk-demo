@@ -74,7 +74,7 @@ class _AlternateNativeAdPageState extends State<AlternateNativeAdPage> {
               ),
             ),
             const SizedBox(height: 16),
-            TangeNativeAdView(
+            TangeAds.showNativeAd(
               key: const Key('alternate-native-ad'),
               placementId: widget.placementId,
               style: TangeNativeAdStyle.imageLeftTitleRight,

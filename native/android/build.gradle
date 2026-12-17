@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.9.1' apply false
+    id 'org.jetbrains.kotlin.android' version '2.3.21' apply false
+}
+
+def sdk = file('../.sdk')
+def versionFile = new File(sdk, 'VERSION_NAME')
+if (!versionFile.isFile()) {
+    throw new GradleException('Run python3 native/prepare.py from the Demo root first.')
+}
+apply from: new File(sdk, 'repositories.gradle')
+allprojects {
+    version = versionFile.text.trim()
+    configurations.configureEach {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-android-extensions-runtime'
+        resolutionStrategy.eachDependency {
+            if (requested.group == 'org.jetbrains.kotlin' && requested.name.startsWith('kotlin-stdlib')) useVersion '2.3.21'
+        }
+    }
+}
+tasks.register('clean', Delete) { delete rootProject.layout.buildDirectory }

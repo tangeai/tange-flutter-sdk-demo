@@ -18,13 +18,12 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
         ? 'YOUR_IOS_REWARDED_ID'
         : 'YOUR_ANDROID_REWARDED_ID',
   );
-  static int _nextSession = 0;
-  final _sessionId = 'reward-video-${_nextSession++}';
+  TangeRewardVideoController? _session;
   bool get _supportsShow =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.android);
-  String? _readyPlacement;
+  bool _ready = false;
   bool _busy = false;
   String _loadStatus = '';
   String _showStatus = '';
@@ -51,26 +50,29 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
-      _readyPlacement = null;
+      _ready = false;
       _loadStatus = '正在加载激励视频…';
       _showStatus = '';
       _impression = null;
       _rewardStatus = '';
     });
+    final previous = _session;
+    final session = TangeAds.createRewardVideo(id);
+    _session = session;
     String status;
     try {
-      final result = await TangeAds.channel.invokeMapMethod<String, String>(
-        'loadRewardVideo',
-        {'placementId': id, 'sessionId': _sessionId, 'retainForShow': true},
-      );
-      if (result?['reason'] == 'ready') _readyPlacement = id;
-      status = switch (result?['reason']) {
+      if (previous != null) await TangeAds.cancelRewardVideo(previous);
+      if (!mounted || _session != session) return;
+      final result = await TangeAds.loadRewardVideo(session);
+      if (!mounted || _session != session) return;
+      _ready = result.isReady;
+      status = switch (result.reason) {
         'ready' => '激励视频加载成功',
         'ad_unavailable' => '广告位不可用，请检查业务广告位 ID、广告类型和配置开关。',
         'sdk_not_initialized' => '请先初始化广告 SDK。',
         'load_timeout' => '激励视频加载超时，可以重试。',
         'cancelled' => '加载已取消',
-        _ => ['激励视频加载失败', result?['errorCode'], result?['message']]
+        _ => ['激励视频加载失败', result.errorCode, result.message]
             .whereType<String>()
             .where((part) => part.isNotEmpty)
             .join(' '),
@@ -80,19 +82,25 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
     } on PlatformException catch (error) {
       status = '激励视频加载失败：${error.message ?? error.code}';
     }
-    if (!mounted) return;
+    if (!mounted || _session != session) return;
+    if (!_ready) _cancel();
     setState(() {
       _busy = false;
       _loadStatus = status;
-      _rewardStatus = _readyPlacement == null ? '未收到奖励回调' : '等待播放';
+      _rewardStatus = _ready ? '等待播放' : '未收到奖励回调';
     });
   }
 
   Future<void> _show() async {
-    final id = _readyPlacement;
-    if (_busy || id == null || id != _placement.text.trim()) return;
+    final session = _session;
+    if (_busy ||
+        !_ready ||
+        session == null ||
+        session.placementId != _placement.text.trim()) {
+      return;
+    }
     setState(() {
-      _readyPlacement = null;
+      _ready = false;
       _busy = true;
       _showStatus = '正在展示激励视频…';
       _rewardStatus = '等待奖励回调';
@@ -100,38 +108,28 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
     String status;
     Map<Object?, Object?>? impression;
     var rewarded = false;
-    // Keep the shared Demo compatible with the separately pinned hosted SDK.
-    final events = MethodChannel('com.tange.ads/reward_video/$_sessionId');
-    events.setMethodCallHandler((call) async {
-      if (mounted && call.method == 'rewarded') {
+    try {
+      final result = await TangeAds.showRewardVideo(session, onReward: () {
+        if (!mounted || _session != session || rewarded) return;
         rewarded = true;
         setState(() => _rewardStatus = '已收到奖励回调');
-      }
-    });
-    try {
-      final value = await TangeAds.channel.invokeMapMethod<String, Object?>(
-        'showRewardVideo',
-        {'placementId': id, 'sessionId': _sessionId},
-      );
-      final shown = value?['impression'];
-      if (shown is Map<Object?, Object?>) impression = shown;
-      rewarded = rewarded || value?['rewarded'] == true;
-      status = switch (value?['reason']) {
+      });
+      impression = result.impression;
+      status = switch (result.reason) {
         'closed' => '视频已关闭',
         'cache_not_ready' => '激励视频缓存已失效，请重新加载。',
         'host_blocked' || 'busy' => '当前无法展示，请返回前台后重试。',
         'show_timeout' => '激励视频展示超时，请重新加载。',
         'cancelled' => '展示已取消',
-        _ => '激励视频展示失败：${value?['message'] ?? value?['reason'] ?? '未知原因'}',
+        _ => '激励视频展示失败：${result.message ?? result.reason}',
       };
     } on MissingPluginException {
       status = '当前 SDK 版本尚不支持激励视频展示。';
     } on PlatformException catch (error) {
       status = '激励视频展示失败：${error.message ?? error.code}';
-    } finally {
-      events.setMethodCallHandler(null);
     }
-    if (!mounted) return;
+    if (!mounted || _session != session) return;
+    _cancel();
     setState(() {
       _busy = false;
       _showStatus = status;
@@ -141,13 +139,17 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
   }
 
   void _cancel() {
-    unawaited(OptionalMethodChannel(TangeAds.channel.name)
-        .invokeMethod<void>('cancelRewardVideo', {'sessionId': _sessionId}));
+    final session = _session;
+    _session = null;
+    _ready = false;
+    if (session != null) {
+      unawaited(TangeAds.cancelRewardVideo(session).catchError((Object _) {}));
+    }
   }
 
   @override
   void dispose() {
-    if (_busy || _readyPlacement != null) _cancel();
+    _cancel();
     _placement.dispose();
     super.dispose();
   }
@@ -168,8 +170,7 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
               autocorrect: false,
               decoration: const InputDecoration(labelText: '业务广告位 ID'),
               onChanged: (_) => setState(() {
-                if (_readyPlacement != null) _cancel();
-                _readyPlacement = null;
+                _cancel();
                 _impression = null;
                 _loadStatus = '';
                 _showStatus = '';
@@ -185,7 +186,7 @@ class _RewardVideoDemoPageState extends State<RewardVideoDemoPage> {
             ),
             if (_supportsShow)
               OutlinedButton(
-                onPressed: !_busy && _readyPlacement != null ? _show : null,
+                onPressed: !_busy && _ready ? _show : null,
                 child: const Text('展示激励视频'),
               ),
             if (_loadStatus.isNotEmpty) ...[

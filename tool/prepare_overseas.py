@@ -17,9 +17,9 @@ def main():
     dest = cli.parse_args().output.resolve()
     files = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     manifest = (ROOT / "pubspec.yaml").read_text()
-    pattern = r"(?m)^  tange_ads:\n    hosted: https://pub\.dev\n    version: (\d+\.\d+\.\d+)$"
+    pattern = r"(?m)^  tange_ads:\n    hosted: https://pub\.dev\n    version: (\d+\.\d+\.\d+(?:-beta\.[1-9]\d*)?)$"
     if not re.search(pattern, manifest):
-        cli.error("Expected an exact stable pub.dev SDK pin")
+        cli.error("Expected an exact stable or beta pub.dev SDK pin")
     dest.mkdir(exist_ok=False, parents=True)
     for name in filter(None, files):
         path = Path(name)

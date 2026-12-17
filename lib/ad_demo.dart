@@ -27,7 +27,7 @@ class ColdStartDemoConfig {
     required this.enabled,
     required this.consentAccepted,
     this.environment = DemoApiEnvironment.test,
-    this.appId = 'YOUR_TEST_APP_ID',
+    this.appId = '1553153',
     this.openApiHost = 'https://openapi-test.tange365.com',
     this.packageName = 'com.tange365.icam365',
     this.userId = 0,
@@ -48,7 +48,7 @@ class ColdStartDemoConfig {
         token = '',
         appId = const String.fromEnvironment(
           'TANGE_AD_APP_ID',
-          defaultValue: 'YOUR_TEST_APP_ID',
+          defaultValue: '1553153',
         ),
         openApiHost = const String.fromEnvironment(
           'TANGE_AD_OPEN_API_HOST',

@@ -1,10 +1,10 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tange_ads/tange_ads.dart';
 import 'package:tange_ads_example/ad_demo.dart';
-import 'package:tange_ads_example/app/local_demo_ads.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ void main() {
     failRead = false;
     localMixedPlacement = '';
     calls.clear();
-    messenger.setMockMethodCallHandler(LocalDemoAds.channel, (call) async {
+    messenger.setMockMethodCallHandler(DemoHostChannels.localAds, (call) async {
       if (failRead) throw PlatformException(code: 'unavailable');
       if (call.method == 'isEnabled') return enabled;
       if (call.method == 'mixedSplashPlacementId') {
@@ -44,7 +44,7 @@ void main() {
     });
   });
   tearDown(() {
-    messenger.setMockMethodCallHandler(LocalDemoAds.channel, null);
+    messenger.setMockMethodCallHandler(DemoHostChannels.localAds, null);
     messenger.setMockMethodCallHandler(TangeAds.channel, null);
     messenger.setMockMethodCallHandler(SystemChannels.platform_views, null);
   });

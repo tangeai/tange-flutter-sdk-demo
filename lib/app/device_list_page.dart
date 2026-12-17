@@ -72,7 +72,7 @@ class DeviceListPageState extends State<DeviceListPage>
     if (old != null) {
       _adLog('cancelled navigation_changed');
       try {
-        await old.dispose();
+        await TangeAds.releaseInterstitial(old);
       } on Object {
         _adLog('dispose_failed');
       }
@@ -123,10 +123,10 @@ class DeviceListPageState extends State<DeviceListPage>
       return;
     }
     final ad =
-        _returnAd = TangeInterstitialController(placementId: _returnPlacement);
+        _returnAd = TangeAds.createInterstitial(placementId: _returnPlacement);
     _adLog('preload_started visit=$visit placement=$_returnPlacement');
     try {
-      final result = await ad.load(autoShow: false);
+      final result = await TangeAds.loadInterstitial(ad);
       if (mounted && visit == _visit) {
         _adLog('preload_finished visit=$visit reason=${result.reason} '
             'errorCode=${result.errorCode ?? ""} message=${result.message ?? ""}');
@@ -173,7 +173,7 @@ class DeviceListPageState extends State<DeviceListPage>
     _displayPending = true;
     _adLog('detail_returned show_requested visit=$visit');
     try {
-      final result = await ad.load(autoShow: true);
+      final result = await TangeAds.showInterstitial(ad);
       if (mounted && visit == _visit) {
         _adLog(
             'show_finished visit=$visit reason=${result.reason} shown=${result.shown} '
@@ -189,7 +189,7 @@ class DeviceListPageState extends State<DeviceListPage>
       try {
         // Dispose only detaches this visit's Flutter session. The SDK keeps the
         // process-scoped placement singleton and its close-triggered preload.
-        await ad.dispose();
+        await TangeAds.releaseInterstitial(ad);
       } on Object {
         _adLog('dispose_failed');
       }
@@ -322,27 +322,15 @@ class DeviceListPageState extends State<DeviceListPage>
                     child: const Text('加载更多设备')),
               // This is the final list item, including when there are zero devices.
               if (widget.adsReady)
-                TangeNativeAdView(
+                TangeAds.showNativeAd(
                     key: _adKey, style: _adStyle, refreshToken: _adRefresh),
             ]),
           ),
         )),
         if (widget.adsReady)
-          TangeBannerAdView(
+          TangeAds.showBanner(
               key: const Key('device-list-banner'),
               placementId: widget.bannerPlacementId,
               refreshToken: _adRefresh),
       ]);
-}
-
-// The standalone Demo also builds against 0.4.1-beta.1. Dart resolves the
-// imported SDK constructor first. On the older package only, the call resolves
-// to this extension and leaves the space above the navigation bar collapsed.
-extension _HostedBannerFallback on DeviceListPageState {
-  // ignore: non_constant_identifier_names, unused_element
-  Widget TangeBannerAdView(
-          {required Key key,
-          required String? placementId,
-          required int refreshToken}) =>
-      SizedBox.shrink(key: key);
 }

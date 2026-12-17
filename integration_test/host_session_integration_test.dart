@@ -1,3 +1,4 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -15,7 +16,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     final previous =
-        await HostSessionStore.channel.invokeMethod<String>('read');
+        await DemoHostChannels.session.invokeMethod<String>('read');
     final store = HostSessionStore();
     try {
       await store.save(
@@ -38,7 +39,7 @@ void main() {
       expect(await store.read(), isNull);
     } finally {
       if (previous != null) {
-        await HostSessionStore.channel.invokeMethod<void>('write', previous);
+        await DemoHostChannels.session.invokeMethod<void>('write', previous);
       } else {
         await store.clear();
       }

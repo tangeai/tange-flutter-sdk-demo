@@ -21,7 +21,7 @@ void main() {
         return {
           'userId': 42,
           'token': 'validated',
-          'appId': 'YOUR_TEST_APP_ID',
+          'appId': '1553153',
           'packageName': 'com.tange365.icam365'
         };
       }

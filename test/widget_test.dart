@@ -34,7 +34,7 @@ void main() {
     final configuration = await DemoAppConfigurationStore.load();
 
     expect(configuration.environment, DemoApiEnvironment.test);
-    expect(configuration.appId, 'YOUR_TEST_APP_ID');
+    expect(configuration.appId, '1553153');
     expect(configuration.packageName, 'com.tange365.icam365');
     expect(configuration.openApiHost, 'https://openapi-test.tange365.com');
   });
@@ -66,7 +66,7 @@ void main() {
     expect(find.text('测试环境'), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField).at(0)).controller!.text,
-      'YOUR_TEST_APP_ID',
+      '1553153',
     );
 
     await tester.tap(find.text('正式环境'));

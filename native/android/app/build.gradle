@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+def demo = new Properties()
+if (rootProject.file('demo.properties').exists()) rootProject.file('demo.properties').withInputStream { demo.load(it) }
+def demoValue = { String flavor, String key, String fallback = '' ->
+    demo.getProperty("${flavor}.${key}", demo.getProperty(key, fallback))
+}
+def configureDemo = { flavor, String name ->
+    // Generic format demos can still supply their own IDs; startup IDs live in the SDK.
+    ['platformAppId', 'platformAppKey', 'splashId', 'interstitialId', 'bannerId', 'nativeId', 'rewardVideoId'].each { key ->
+        def value = demoValue(name, key)
+        flavor.buildConfigField 'String', key, groovy.json.JsonOutput.toJson(value)
+    }
+    // App ID, request package and API environment are persisted by the Demo UI,
+    // not compiled from demo.properties. A fresh install defaults to TEST.
+    flavor.manifestPlaceholders = [
+        tangeAdMobAppId: demoValue(name, 'admobAppId', 'ca-app-pub-3940256099942544~3347511713'),
+        demoAppLovinSdkKey: demoValue(name, 'applovinSdkKey')
+    ]
+}
+android {
+    namespace 'com.tange.sdk.demo'
+    compileSdk 36
+    defaultConfig {
+        // Match iCam365 for advertising platform package-name registration.
+        // A command-line override lets the debug Demo coexist with a signed iCam365
+        // installation while the SDK request identity remains configured separately.
+        applicationId providers.gradleProperty('demoApplicationId')
+            .getOrElse('com.tange365.icam365')
+        minSdk 24
+        targetSdk 35
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        versionCode 1
+        versionName project.version.toString()
+    }
+    flavorDimensions 'special'
+    productFlavors {
+        full { dimension 'special'; configureDemo(delegate, 'full') }
+        gg { dimension 'special'; configureDemo(delegate, 'gg') }
+    }
+    // Local customer presets are bundled only into the Demo APK, never an SDK AAR.
+    sourceSets {
+        full.assets.srcDir rootProject.file('demo-config/full')
+        gg.assets.srcDir rootProject.file('demo-config/gg')
+    }
+    buildTypes {
+        debug { minifyEnabled false }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    packaging {
+        resources.excludes += ['META-INF/DEPENDENCIES', 'META-INF/INDEX.LIST', 'META-INF/io.netty.versions.properties', 'META-INF/*.kotlin_module']
+    }
+}
+dependencies {
+    fullImplementation "com.tange.ai:shell_ad_chinaMainland:${project.version}"
+    ggImplementation "com.tange.ai:shell_ad_overseas:${project.version}"
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.code.gson:gson:2.10.1'
+}

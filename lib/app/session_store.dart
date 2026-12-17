@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
+import '../platform/demo_host_channels.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'auth_api.dart';
@@ -14,7 +14,6 @@ class SavedHostLogin {
 }
 
 class HostSessionStore {
-  static const channel = MethodChannel('com.tange365.icam365/demo_session');
   static const consentKey = 'tange_demo_privacy_consent_v1';
 
   Future<bool> hasConsent() async =>
@@ -28,7 +27,7 @@ class HostSessionStore {
   }
 
   Future<SavedHostLogin?> read() async {
-    final value = await channel.invokeMethod<String>('read');
+    final value = await DemoHostChannels.readSession();
     if (value == null) return null;
     try {
       final json = jsonDecode(value);
@@ -53,13 +52,11 @@ class HostSessionStore {
   }
 
   Future<void> save(HostSession session, {HostLoginCredentials? credentials}) =>
-      channel.invokeMethod<void>(
-          'write',
-          jsonEncode({
-            'version': 2,
-            'session': session.toJson(),
-            'credentials': credentials?.toJson(),
-          }));
+      DemoHostChannels.writeSession(jsonEncode({
+        'version': 2,
+        'session': session.toJson(),
+        'credentials': credentials?.toJson(),
+      }));
 
-  Future<void> clear() => channel.invokeMethod<void>('delete');
+  Future<void> clear() => DemoHostChannels.clearSession();
 }

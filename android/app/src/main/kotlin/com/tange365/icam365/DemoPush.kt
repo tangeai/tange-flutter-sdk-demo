@@ -108,7 +108,7 @@ class DemoPushReceiver : MessageReceiver() {
         val report = Runnable {
             try {
                 val source = Class.forName("com.tange.sdk.ad.AppOpenSource")
-                val sdk = Class.forName("com.tange.sdk.ad.TangeAdSdk")
+                val sdk = Class.forName("com.tange.sdk.ad.TangeAds")
                 sdk.getMethod("reportOpenSource", Application::class.java, source)
                     .invoke(null, context.applicationContext, source.getField("pushNotification").get(null))
             } catch (_: ReflectiveOperationException) {

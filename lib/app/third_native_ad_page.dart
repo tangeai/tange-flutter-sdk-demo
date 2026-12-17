@@ -46,7 +46,7 @@ class _ThirdNativeAdPageState extends State<ThirdNativeAdPage> {
               padding: const EdgeInsets.all(20),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 if (_status.isNotEmpty) Text(_status),
-                TangeNativeAdView(
+                TangeAds.showNativeAd(
                   placementId: widget.placementId,
                   style: TangeNativeAdStyle.titleTopImageBottom,
                   refreshToken: _refreshToken,

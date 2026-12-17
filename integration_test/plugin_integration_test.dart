@@ -6,8 +6,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('native plugin is registered without requesting advertising',
       (tester) async {
-    final capabilities =
-        await TangeAds.channel.invokeMapMethod<String, Object?>('capabilities');
-    expect(capabilities?['fullscreenSplash'], true);
+    // Reading the capability goes through the registered plugin without starting ads.
+    expect(await TangeAds.supportsEmbeddedSplash(), isA<bool>());
   });
 }

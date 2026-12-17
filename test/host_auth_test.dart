@@ -1,3 +1,4 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'support/app_info.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -85,7 +86,7 @@ void main() {
             expect(body['version'], '7.8.9');
             expect(body['version_no'], '4321');
             expect(body['app_version_no'], '4321');
-            expect(body['appid'], 'YOUR_TEST_APP_ID');
+            expect(body['appid'], '1553153');
             expect(body['pkgname'], 'com.tange365.icam365');
             expect(body['platform'],
                 platform == TargetPlatform.iOS ? 'ios' : 'android');
@@ -182,7 +183,7 @@ void main() {
     String? stored;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-      HostSessionStore.channel,
+      DemoHostChannels.session,
       (MethodCall call) async {
         if (call.method == 'write') stored = call.arguments as String;
         if (call.method == 'delete') stored = null;
@@ -191,7 +192,7 @@ void main() {
     );
     addTearDown(() => TestDefaultBinaryMessengerBinding
         .instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(HostSessionStore.channel, null));
+        .setMockMethodCallHandler(DemoHostChannels.session, null));
     final store = HostSessionStore();
     expect(await store.hasConsent(), isFalse);
     await store.acceptConsent();

@@ -1,3 +1,4 @@
+import 'package:tange_ads_example/platform/demo_host_channels.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -6,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tange_ads/tange_ads.dart';
 import 'package:tange_ads_example/ad_demo.dart';
-import 'package:tange_ads_example/app/local_demo_ads.dart';
 import 'package:tange_ads_example/reward_video_demo.dart';
 
 void main() {
@@ -31,6 +31,14 @@ void main() {
       Map<String, Object?>? impression;
       var rewarded = false;
       messenger.setMockMethodCallHandler(TangeAds.channel, (call) async {
+        if (call.method == 'getLastAdImpressionInfo') {
+          return impression == null
+              ? null
+              : {
+                  ...impression,
+                  'shownAtMs': DateTime.now().millisecondsSinceEpoch,
+                };
+        }
         requests.add(call);
         return call.method == 'loadRewardVideo'
             ? {'reason': 'ready'}
@@ -104,10 +112,10 @@ void main() {
     final calls = <MethodCall>[];
     var pending = Completer<Map<String, String>>();
     final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(LocalDemoAds.channel,
+    messenger.setMockMethodCallHandler(DemoHostChannels.localAds,
         (call) async => call.method == 'isEnabled' ? true : null);
-    addTearDown(
-        () => messenger.setMockMethodCallHandler(LocalDemoAds.channel, null));
+    addTearDown(() =>
+        messenger.setMockMethodCallHandler(DemoHostChannels.localAds, null));
     messenger.setMockMethodCallHandler(TangeAds.channel, (call) async {
       if (call.method == 'loadRewardVideo') {
         calls.add(call);
@@ -162,8 +170,16 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(calls.last.method, 'cancelRewardVideo');
+    final sessions = calls
+        .where((c) => c.method == 'loadRewardVideo')
+        .map((c) => c.arguments['sessionId'])
+        .toList();
+    expect(sessions.toSet(), hasLength(3));
     expect(
-        calls.last.arguments['sessionId'], calls.first.arguments['sessionId']);
+        calls
+            .where((c) => c.method == 'cancelRewardVideo')
+            .map((c) => c.arguments['sessionId']),
+        sessions.skip(1));
     pending.complete({'reason': 'cancelled'});
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
