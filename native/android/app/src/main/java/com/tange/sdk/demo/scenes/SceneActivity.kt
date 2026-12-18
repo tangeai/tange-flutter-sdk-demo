@@ -34,7 +34,7 @@ abstract class SceneActivity : AppCompatActivity() {
         events = TextView(this).apply { textSize = 12f; setTextIsSelectable(true) }
         column.addView(ScrollView(this).apply { addView(events) }, LinearLayout.LayoutParams(-1, dp(130)))
         setContentView(root)
-        text(if (TangeAds.isInitialized()) "已使用当前 SDK 配置；设备、消息和回放为本地示例。" else "可浏览业务页面；实际广告需先在首页完成 SDK 初始化。")
+        if (this !is com.tange.sdk.demo.hotstart.HotStartDemoActivity && this !is com.tange.sdk.demo.hotstart.HotStartBlockedDemoActivity) text(if (TangeAds.isInitialized()) "已使用当前 SDK 配置；设备、消息和回放为本地示例。" else "可浏览业务页面；实际广告需先在首页完成 SDK 初始化。")
         buildScene()
     }
     protected fun text(value: String, size: Float = 15f): TextView = TextView(this).also {

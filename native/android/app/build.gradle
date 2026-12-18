@@ -64,5 +64,6 @@ dependencies {
     fullImplementation "com.tange.ai:shell_ad_chinaMainland:${project.version}"
     ggImplementation "com.tange.ai:shell_ad_overseas:${project.version}"
     implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'com.google.code.gson:gson:2.10.1'
 }

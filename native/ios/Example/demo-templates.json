@@ -1,0 +1,150 @@
+{
+  "fields": [
+    {
+      "key": "height",
+      "label": "卡片高度 height"
+    },
+    {
+      "key": "paddingLeft",
+      "label": "左内边距 padding.left"
+    },
+    {
+      "key": "paddingTop",
+      "label": "上内边距 padding.top"
+    },
+    {
+      "key": "paddingRight",
+      "label": "右内边距 padding.right"
+    },
+    {
+      "key": "paddingBottom",
+      "label": "下内边距 padding.bottom"
+    },
+    {
+      "key": "mediaWidth",
+      "label": "左图宽度 mediaWidth"
+    },
+    {
+      "key": "mediaAspectRatio",
+      "label": "宽高比 mediaAspectRatio"
+    },
+    {
+      "key": "titleMaxLines",
+      "label": "标题行数 titleMaxLines"
+    },
+    {
+      "key": "descriptionMaxLines",
+      "label": "描述行数 descriptionMaxLines"
+    },
+    {
+      "key": "titleTextSize",
+      "label": "标题字号 titleTextSize"
+    },
+    {
+      "key": "descriptionTextSize",
+      "label": "描述字号 descriptionTextSize"
+    },
+    {
+      "key": "ctaTextSize",
+      "label": "按钮字号 ctaTextSize"
+    },
+    {
+      "key": "backgroundColor",
+      "label": "背景颜色 backgroundColor（ARGB）"
+    },
+    {
+      "key": "cornerRadius",
+      "label": "圆角 cornerRadius"
+    }
+  ],
+  "presets": [
+    {
+      "name": "默认横向卡片",
+      "layout": 0,
+      "icon": true,
+      "advertiser": true,
+      "values": {
+        "height": 160,
+        "paddingLeft": 12,
+        "paddingTop": 12,
+        "paddingRight": 12,
+        "paddingBottom": 12,
+        "mediaWidth": 128,
+        "mediaAspectRatio": 1,
+        "titleMaxLines": 2,
+        "descriptionMaxLines": 2,
+        "titleTextSize": 16,
+        "descriptionTextSize": 12,
+        "ctaTextSize": 14,
+        "backgroundColor": "FFFFFFFF",
+        "cornerRadius": 8
+      }
+    },
+    {
+      "name": "上图下文",
+      "layout": 1,
+      "icon": true,
+      "advertiser": true,
+      "values": {
+        "height": 360,
+        "paddingLeft": 16,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "mediaWidth": 128,
+        "mediaAspectRatio": 1.7777777777777777,
+        "titleMaxLines": 1,
+        "descriptionMaxLines": 2,
+        "titleTextSize": 18,
+        "descriptionTextSize": 13,
+        "ctaTextSize": 14,
+        "backgroundColor": "FFF2F7FF",
+        "cornerRadius": 16
+      }
+    },
+    {
+      "name": "紧凑卡片",
+      "layout": 0,
+      "icon": false,
+      "advertiser": false,
+      "values": {
+        "height": 120,
+        "paddingLeft": 8,
+        "paddingTop": 8,
+        "paddingRight": 8,
+        "paddingBottom": 8,
+        "mediaWidth": 88,
+        "mediaAspectRatio": 1,
+        "titleMaxLines": 1,
+        "descriptionMaxLines": 2,
+        "titleTextSize": 14,
+        "descriptionTextSize": 11,
+        "ctaTextSize": 12,
+        "backgroundColor": "FFF5F5F5",
+        "cornerRadius": 4
+      }
+    },
+    {
+      "name": "大字宽图卡片",
+      "layout": 0,
+      "icon": true,
+      "advertiser": true,
+      "values": {
+        "height": 220,
+        "paddingLeft": 16,
+        "paddingTop": 20,
+        "paddingRight": 16,
+        "paddingBottom": 20,
+        "mediaWidth": 144,
+        "mediaAspectRatio": 1.3333333333333333,
+        "titleMaxLines": 2,
+        "descriptionMaxLines": 3,
+        "titleTextSize": 20,
+        "descriptionTextSize": 14,
+        "ctaTextSize": 16,
+        "backgroundColor": "FFFFF8E8",
+        "cornerRadius": 20
+      }
+    }
+  ]
+}

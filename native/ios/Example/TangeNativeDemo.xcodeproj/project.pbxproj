@@ -8,23 +8,32 @@
 
 /* Begin PBXBuildFile section */
 		140B1F06A8A8AEC848F13DCD /* TGFormatDemo.m in Sources */ = {isa = PBXBuildFile; fileRef = 35932B5BD5E3576D3CA32281 /* TGFormatDemo.m */; };
+		1D5B49535516A569E93CC710 /* TGDemoHost.m in Sources */ = {isa = PBXBuildFile; fileRef = C140B85BACFB1C443C934E1E /* TGDemoHost.m */; };
 		2B458AB9F0C58AF35137D634 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A968CF1AF347C6F057705BF3 /* Foundation.framework */; };
+		2B8E8A633354F0FE56D677FC /* icam365_launch_background.png in Resources */ = {isa = PBXBuildFile; fileRef = A4AAA5291B335022E2CDA678 /* icam365_launch_background.png */; };
 		302C710DA0368ED300074911 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F54CA6AB396B47DE3D15FC6 /* main.m */; };
+		33C52663EBAB4D9C176CC7B5 /* icam365_logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 7610118303EAB8ABAE9A28D9 /* icam365_logo.png */; };
 		8D0DB7B585C0A5CB1FE21A89 /* libPods-TangeNativeDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 29B1ADE24F06A687A79F6882 /* libPods-TangeNativeDemo.a */; };
+		9CB40F570C3F6B6EEF9638F0 /* demo-templates.json in Resources */ = {isa = PBXBuildFile; fileRef = 01D5F75B97C0215B703A93A1 /* demo-templates.json */; };
 		B24D788FC35A4F8498ED0001 /* TGDemoAppConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = B24D788FC35A4F8498ED0002 /* TGDemoAppConfiguration.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		01D5F75B97C0215B703A93A1 /* demo-templates.json */ = {isa = PBXFileReference; includeInIndex = 1; path = "demo-templates.json"; sourceTree = "<group>"; };
 		03CB5EF2D39AFFEE0301D6B1 /* TGFormatDemo.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = TGFormatDemo.h; sourceTree = "<group>"; };
 		1F54CA6AB396B47DE3D15FC6 /* main.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		29B1ADE24F06A687A79F6882 /* libPods-TangeNativeDemo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TangeNativeDemo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		35932B5BD5E3576D3CA32281 /* TGFormatDemo.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = TGFormatDemo.m; sourceTree = "<group>"; };
+		7610118303EAB8ABAE9A28D9 /* icam365_logo.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = icam365_logo.png; sourceTree = "<group>"; };
 		8E19DA454BAF645051029611 /* TangeNativeDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TangeNativeDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FDEE2E21B74E44E84F6173A /* TGDemoHost.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = TGDemoHost.h; sourceTree = "<group>"; };
+		A4AAA5291B335022E2CDA678 /* icam365_launch_background.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = icam365_launch_background.png; sourceTree = "<group>"; };
 		A968CF1AF347C6F057705BF3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		AB0E228DB0EB10E95E5F5EFD /* Pods-TangeNativeDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TangeNativeDemo.debug.xcconfig"; path = "Target Support Files/Pods-TangeNativeDemo/Pods-TangeNativeDemo.debug.xcconfig"; sourceTree = "<group>"; };
 		B24D788FC35A4F8498ED0002 /* TGDemoAppConfiguration.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TGDemoAppConfiguration.m; sourceTree = "<group>"; };
 		B24D788FC35A4F8498ED0003 /* TGDemoAppConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TGDemoAppConfiguration.h; sourceTree = "<group>"; };
 		BCB1EF89CBA06909887D8091 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C140B85BACFB1C443C934E1E /* TGDemoHost.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = TGDemoHost.m; sourceTree = "<group>"; };
 		D1410E1FD8134C2818AF497F /* Pods-TangeNativeDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TangeNativeDemo.release.xcconfig"; path = "Target Support Files/Pods-TangeNativeDemo/Pods-TangeNativeDemo.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -53,6 +62,11 @@
 				332767E59427691D8A21A5EB /* Pods */,
 				35932B5BD5E3576D3CA32281 /* TGFormatDemo.m */,
 				03CB5EF2D39AFFEE0301D6B1 /* TGFormatDemo.h */,
+				C140B85BACFB1C443C934E1E /* TGDemoHost.m */,
+				8FDEE2E21B74E44E84F6173A /* TGDemoHost.h */,
+				01D5F75B97C0215B703A93A1 /* demo-templates.json */,
+				7610118303EAB8ABAE9A28D9 /* icam365_logo.png */,
+				A4AAA5291B335022E2CDA678 /* icam365_launch_background.png */,
 			);
 			sourceTree = "<group>";
 		};
@@ -148,6 +162,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9CB40F570C3F6B6EEF9638F0 /* demo-templates.json in Resources */,
+				33C52663EBAB4D9C176CC7B5 /* icam365_logo.png in Resources */,
+				2B8E8A633354F0FE56D677FC /* icam365_launch_background.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -284,6 +301,7 @@
 				302C710DA0368ED300074911 /* main.m in Sources */,
 				B24D788FC35A4F8498ED0001 /* TGDemoAppConfiguration.m in Sources */,
 				140B1F06A8A8AEC848F13DCD /* TGFormatDemo.m in Sources */,
+				1D5B49535516A569E93CC710 /* TGDemoHost.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

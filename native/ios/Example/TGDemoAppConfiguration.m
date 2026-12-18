@@ -13,6 +13,12 @@ static NSString *const TGDemoConfigurationKey = @"tange_demo_app_configuration";
     return self;
 }
 + (instancetype)preset:(TGDemoAPIEnvironment)environment {
+    if (environment == TGDemoAPIEnvironmentProduction) {
+        NSURL *file = [NSBundle.mainBundle URLForResource:@"demo-production-id" withExtension:@"txt"];
+        NSString *preset = file ? [NSString stringWithContentsOfURL:file encoding:NSUTF8StringEncoding error:nil] : nil;
+        if (preset.length && [preset rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet.invertedSet].location == NSNotFound)
+            return [[self alloc] initWithEnvironment:environment appID:preset packageName:@"com.tange365.icam365"];
+    }
     return [[self alloc] initWithEnvironment:environment
         appID:environment == TGDemoAPIEnvironmentProduction ? @"YOUR_PRODUCTION_APP_ID" : @"1553153"
         packageName:@"com.tange365.icam365"];

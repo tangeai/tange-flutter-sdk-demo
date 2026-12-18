@@ -3,11 +3,21 @@
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
-<key>CFBundleName</key><string>Tange Native Demo</string>
+<key>CFBundleName</key><string>Tange Ads Demo</string>
+<key>CFBundleDisplayName</key><string>Tange Ads Demo</string>
+<key>NSCameraUsageDescription</key><string>用于扫描登录调试二维码。</string>
+<key>NSPhotoLibraryAddUsageDescription</key><string>用于保存诊断工具生成的二维码。</string>
+<key>NSUserTrackingUsageDescription</key><string>用于在诊断工具中核对广告标识符，匹配已配置的广告测试设备。</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 <key>NSAppTransportSecurity</key><dict><key>NSExceptionDomains</key><dict>
+<!-- Keep the reviewed ad network domains aligned with the Flutter Demo. -->
+<key>test-sdk.admate.cn</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+<key>adx-data.yfanads.com</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+<key>api.yfanads.com</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+<key>cd.yfanads.cn</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+<key>tracker.yfanads.com</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
 <key>ep-test.tange365.com</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
 <key>ep-pre.tange365.com</key><dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
 </dict></dict>

@@ -37,7 +37,7 @@ class AppConfigurationActivity : AppCompatActivity() {
         fun label(value: String) = TextView(this).also {
             it.text = value; it.setPadding(0, 16, 0, 12); column.addView(it)
         }
-        label("应用配置").textSize = 24f
+        label("‹  应用配置").apply { textSize = 22f; setOnClickListener { finish() } }
         label("平台环境")
         environments = RadioGroup(this).apply {
             orientation = RadioGroup.HORIZONTAL
@@ -51,7 +51,7 @@ class AppConfigurationActivity : AppCompatActivity() {
             id = R.id.demo_app_id; setSingleLine(true)
             setText(savedInstanceState?.getString("app_id") ?: stored.appId)
         }.also(column::addView)
-        label("包名（配置请求标识）")
+        label("包名")
         packageNameField = EditText(this).apply {
             id = R.id.demo_package_name; setSingleLine(true)
             setText(savedInstanceState?.getString("package_name") ?: stored.packageName)
@@ -61,7 +61,7 @@ class AppConfigurationActivity : AppCompatActivity() {
         environments.setOnCheckedChangeListener { _, checked ->
             if (restoringViews) return@setOnCheckedChangeListener
             environment = if (checked == R.id.demo_environment_production) DemoApiEnvironment.PRODUCTION else DemoApiEnvironment.TEST
-            appId.setText(environment.defaultAppId)
+            appId.setText(environment.presetAppId(this))
             packageNameField.setText(DemoAppConfiguration.DEFAULT_PACKAGE_NAME)
             host.text = environment.openApiHost
         }

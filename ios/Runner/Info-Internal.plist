@@ -7,7 +7,7 @@
 	<key>DemoAPNsEnvironment</key>
 	<string>$(DEMO_APNS_ENVIRONMENT)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Tange Ads</string>
+	<string>Tange Ads Demo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

@@ -8,6 +8,14 @@ enum class DemoApiEnvironment(val label: String, val defaultAppId: String, val o
     TEST("测试环境", "1553153", "https://openapi-test.tange365.com"),
     PRODUCTION("正式环境", "YOUR_PRODUCTION_APP_ID", "https://openapi-cn01.tange365.com");
 
+    fun presetAppId(context: Context): String {
+        if (this == TEST) return defaultAppId
+        return runCatching {
+            context.assets.open("demo-production-id.txt").bufferedReader().use { it.readText().trim() }
+                .takeIf { it.isNotEmpty() && it.all(Char::isDigit) }
+        }.getOrNull() ?: defaultAppId
+    }
+
     companion object {
         fun fromSaved(value: String?) = entries.firstOrNull { it.name == value } ?: TEST
     }

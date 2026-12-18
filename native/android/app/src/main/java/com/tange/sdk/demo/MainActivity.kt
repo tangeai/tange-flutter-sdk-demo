@@ -1,15 +1,35 @@
 package com.tange.sdk.demo
 
+import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.widget.*
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.ihomeiot.icam.feat.advert.NativeAdStyle
 import com.tange.sdk.ad.*
-import com.tg.icam.core.feat.advert.*
-import com.tange.sdk.demo.startup.DemoLaunchActivity
+import com.tange.sdk.ad.banner.BannerAdController
+import com.tange.sdk.ad.diagnostics.TangeDiagnostics
+import com.tange.sdk.ad.interstitial.InterstitialAdController
+import com.tange.sdk.ad.launch.LaunchOptions
+import com.tange.sdk.ad.nativead.NativeAdController
+import com.tange.sdk.demo.hotstart.DemoHotStart
+import com.tange.sdk.demo.hotstart.HotStartDemoActivity
 import com.tange.sdk.demo.startup.DemoPrivacy
+import com.tg.icam.core.feat.advert.AdType
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.Executors
 
 internal object DemoSession {
     var placements: Map<AdType, String> = emptyMap()
@@ -17,233 +37,462 @@ internal object DemoSession {
 }
 
 class MainActivity : AppCompatActivity() {
-    private val fields = mutableMapOf<String, EditText>()
-    private val demoButtons = mutableListOf<Button>()
-    private lateinit var content: LinearLayout
-    private lateinit var status: TextView
-    private lateinit var initializeButton: Button
-    private lateinit var remote: CheckBox
-    private lateinit var usePreset: CheckBox
-    private var preset: DemoLocalConfig? = null
-    private lateinit var presetInfo: TextView
-    private lateinit var consent: CheckBox
-    private lateinit var personalized: CheckBox
-    private lateinit var platform: Spinner
-    private lateinit var appConfigurationInfo: TextView
-    private val formats = linkedMapOf(AdType.SPLASH to "开屏", AdType.INTERSTITIAL to "插屏", AdType.BANNER to "Banner", AdType.NATIVE to "原生", AdType.REWARD_VIDEO to "激励视频")
+    private lateinit var host: DemoHost
+    private lateinit var root: LinearLayout
+    private lateinit var body: LinearLayout
+    private lateinit var bar: LinearLayout
+    private lateinit var scroll: ScrollView
+    private lateinit var refresh: SwipeRefreshLayout
+    private lateinit var notice: TextView
+    private var ready = false
+    private var busy = false
+    private var tab = -1
+    private var visit = 0
+    private var status = ""
+    private var deviceDialog: android.app.Dialog? = null
+    private var inline: NativeAdController? = null
+    private var banner: BannerAdController? = null
+    private var interstitial: InterstitialAdController? = null
+    private val pictures = Executors.newFixedThreadPool(2)
+    private val accent = 0xff2f6bff.toInt()
+    private val primary = 0xff3459ae.toInt()
+    private val secondary = 0xff697386.toInt()
+
+    private val cold = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (host.user != null && ready) {
+            status = "冷启动广告结束 · " + (it.data?.getStringExtra("reason") ?: "已返回")
+            home(0)
+        }
+    }
+    private val manual = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        status = "开屏自渲染 · " + (it.data?.getStringExtra("reason") ?: "已返回")
+        if (tab == 1) home(1)
+    }
+    private val configure = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (host.config != DemoAppConfigurationStore(this).load()) {
+            val restart = ready || TangeAds.isInitialized()
+            logout()
+            host.close()
+            host = DemoHost(application)
+            if (restart) {
+                startActivity(Intent(this,ConfigurationRestartActivity::class.java)
+                    .putExtra(ConfigurationRestartActivity.EXTRA_PID,android.os.Process.myPid()))
+                finish()
+            } else login()
+        }
+    }
+
+    private fun dp(value: Int) = (resources.displayMetrics.density * value).toInt()
+    private fun params(width: Int = -1, height: Int = -2, weight: Float = 0f) =
+        LinearLayout.LayoutParams(width,height,weight)
+    private fun shape(color: Int, radius: Int = 12, stroke: Boolean = false) = GradientDrawable().apply {
+        setColor(color); cornerRadius = dp(radius).toFloat()
+        if (stroke) setStroke(dp(1),0xff8c8f9a.toInt())
+    }
+    private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    private fun row() = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+    private fun label(value: String, size: Int = 15, center: Boolean = false) = TextView(this).apply {
+        text = value; textSize = size.toFloat(); setTextColor(if (size < 15) secondary else 0xff1a1b21.toInt())
+        if (size >= 24) setTypeface(null,Typeface.BOLD)
+        if (center) gravity = Gravity.CENTER
+        setPadding(0,dp(5),0,dp(5))
+    }
+    private fun button(title: String, filled: Boolean = false, tap: () -> Unit) = Button(this).apply {
+        text = title; isAllCaps = false; textSize = 15f
+        setTextColor(if (filled) Color.WHITE else primary)
+        backgroundTintList = null
+        background = shape(if (filled) primary else Color.TRANSPARENT,28,!filled)
+        stateListAnimator = null
+        layoutParams = params().apply { topMargin = dp(10) }
+        setPadding(dp(10),dp(10),dp(10),dp(10))
+        setOnClickListener { tap() }
+    }
+    private fun TextView.enabledWhen(allowed: Boolean): TextView {
+        isEnabled = allowed; alpha = if (allowed) 1f else .38f
+        return this
+    }
+    private fun field(name: String, initial: String = "") = EditText(this).apply {
+        hint = name; setText(initial); isSingleLine = true; textSize = 16f
+        isSaveEnabled = false
+        backgroundTintList = null; background = shape(Color.WHITE,12,true)
+        setPadding(dp(14),0,dp(10),0)
+        layoutParams = params(-1,dp(56))
+    }
+    private fun icon(name: String, image: Int, allowed: Boolean = true, tap: () -> Unit) {
+        bar.addView(ImageButton(this).apply {
+            setImageResource(image); contentDescription = name; setColorFilter(0xff34363e.toInt())
+            if (android.os.Build.VERSION.SDK_INT >= 26) tooltipText = name
+            setBackgroundColor(Color.TRANSPARENT); isEnabled = allowed; alpha = if (allowed) 1f else .35f
+            setOnClickListener { tap() }
+        },params(dp(44),dp(48)))
+    }
+
+    private fun page(title: String) {
+        visit++
+        releaseAds()
+        root = column().apply { padSystemBars(); setBackgroundColor(0xfff8f9ff.toInt()) }
+        bar = row().apply { setPadding(dp(16),dp(4),dp(8),dp(4)) }
+        bar.addView(label(title,21),params(0,-2,1f))
+        root.addView(bar)
+        body = column().apply { setPadding(dp(24),dp(14),dp(24),dp(28)) }
+        scroll = ScrollView(this).apply { addView(body); isFillViewport = true }
+        refresh = SwipeRefreshLayout(this).apply { addView(scroll); isEnabled = false }
+        root.addView(refresh,params(-1,0,1f))
+        setContentView(root)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 32, 32, 40) }
-        setContentView(ScrollView(this).apply {
-            padSystemBars()
-            setBackgroundColor(0xfff4f8f8.toInt())
-            addView(content)
-        })
-        label("广告演示", 26f)
-        label("Tange Ads   /   Android   ·   " + TangeAds.versionName(), 14f)
-        appConfigurationInfo = label("", 14f)
-        content.addView(Button(this).apply {
-            text = "应用配置"
-            setOnClickListener { startActivity(Intent(this@MainActivity, AppConfigurationActivity::class.java)) }
-        })
-        content.addView(Button(this).apply {
-            text = "全局广告开关与远端配置"
-            setOnClickListener { startActivity(Intent(this@MainActivity, AppAdConfigDemoActivity::class.java)) }
-        })
-        intent.getStringExtra(DemoLaunchActivity.EXTRA_STARTUP_RESULT)?.let { label(it, 14f) }
-        consent = CheckBox(this).apply {
-            text = "已完成隐私告知并获得广告 SDK 初始化所需同意"
-            isChecked = DemoPrivacy.accepted(this@MainActivity)
-        }; content.addView(consent)
-        initializeButton = Button(this).apply { text = "初始化 SDK"; setOnClickListener { initializeSdk() } }; content.addView(initializeButton)
-        status = label(if (TangeAds.isInitialized()) "SDK 已初始化，可以打开广告示例" else "等待初始化", 14f)
-        label("广告场景", 19f)
-        fun formatButton(format: DemoFormat) = Button(this).apply {
-            text = format.label
-            setOnClickListener {
-                startActivity(Intent(this@MainActivity, AdFormatActivity::class.java)
-                    .putExtra("format", format.name))
+        host = DemoHost(application)
+        DemoHotStart.enable(false)
+        page("")
+        body.addView(label("正在自动登录…",17,true))
+        host.restore { result ->
+            when {
+                result.exceptionOrNull() is LoginExpired -> logout("登录已失效，请重新登录")
+                result.isFailure -> {
+                    page("")
+                    body.addView(label("登录校验暂不可用，请重试"))
+                    body.addView(button("重试",true) { recreate() })
+                    body.addView(button("退出登录") { logout() })
+                }
+                result.getOrNull() != null -> initialize(savedInstanceState == null)
+                else -> login()
             }
         }
-        val hot = Button(this).apply {
-            text = "热启动开屏"
-            setOnClickListener { startActivity(Intent(this@MainActivity, com.tange.sdk.demo.hotstart.HotStartDemoActivity::class.java)) }
+    }
+
+    private fun policy(privacy: Boolean) {
+        host.policy(privacy) { result ->
+            val uri = result.getOrNull()
+            if (uri == null || runCatching { startActivity(Intent(Intent.ACTION_VIEW,uri)) }.isFailure)
+                Toast.makeText(this,"无法打开协议，请稍后重试",Toast.LENGTH_SHORT).show()
         }
-        val cards = listOf(formatButton(DemoFormat.LAUNCH), hot, formatButton(DemoFormat.INTERSTITIAL),
-            formatButton(DemoFormat.REWARD), formatButton(DemoFormat.NATIVE), formatButton(DemoFormat.BANNER))
-        cards.chunked(2).forEach { row ->
-            content.addView(LinearLayout(this).apply {
-                row.forEach { addView(it, LinearLayout.LayoutParams(0, -2, 1f)) }
-            })
+    }
+    private fun consent(check: CheckBox) {
+        val links = column()
+        links.addView(button("阅读《用户协议》") { policy(false) })
+        links.addView(button("阅读《隐私政策》") { policy(true) })
+        AlertDialog.Builder(this).setTitle("用户协议与隐私政策")
+            .setMessage("欢迎使用 iCam365 广告演示应用。\n\n为提供账号登录和广告演示服务，我们会处理你主动填写的账号信息，并在你同意后按需初始化广告 SDK。\n\n未同意前，不会登录、初始化广告 SDK 或请求广告。")
+            .setView(links).setCancelable(false).setNegativeButton("不同意",null)
+            .setPositiveButton("同意并继续") { _,_ -> DemoPrivacy.accept(this); check.isChecked = true }.show()
+    }
+
+    private fun login(error: String = "") {
+        tab = -1; busy = false
+        page("")
+        bar.addView(label(host.config.environment.label,15).apply {
+            setTextColor(primary); setPadding(dp(12),dp(14),dp(12),dp(14))
+            setOnClickListener { if (!busy) openConfiguration() }
+        })
+        body.gravity = Gravity.CENTER_VERTICAL
+        body.setPadding(dp(28),dp(16),dp(28),dp(32))
+        body.addView(ImageView(this).apply {
+            background = shape(accent,22); setImageResource(android.R.drawable.presence_video_online)
+            setColorFilter(Color.WHITE); setPadding(dp(16),dp(16),dp(16),dp(16))
+        },params(dp(76),dp(76)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(20) })
+        body.addView(label("欢迎登录",30,true))
+        body.addView(label("Tange·广告SDK演示",15,true).apply { setTextColor(secondary) })
+        val area = field("区号","86").apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            contentDescription = "国家或地区区号"
         }
-        content.addView(Button(this).apply {
-            text = "重新体验启动页广告"
-            setOnClickListener {
-                startActivity(Intent(this@MainActivity, DemoLaunchActivity::class.java))
-                finish()
-            }
-        })
-        content.addView(Button(this).apply {
-            text = "业务场景 Demo"
-            setOnClickListener { startActivity(Intent(this@MainActivity, com.tange.sdk.demo.scenes.ScenarioHubActivity::class.java)) }
-        })
-        val advanced = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
-        content.addView(Button(this).apply {
-            text = "展开高级配置与渠道示例"
-            setOnClickListener {
-                val open = advanced.visibility != View.VISIBLE
-                advanced.visibility = if (open) View.VISIBLE else View.GONE
-                text = if (open) "收起高级配置" else "展开高级配置与渠道示例"
-            }
-        })
-        content.addView(advanced)
-        content = advanced
-        label("${BuildConfig.FLAVOR} · ${BuildConfig.VERSION_NAME}\n可使用本地 iCam365 配置或填写渠道参数。广告是否填充由渠道返回。", 14f)
-        remote = CheckBox(this).apply { text = "从 Tange 后台获取配置（关闭则使用下方渠道配置）" }; content.addView(remote)
-        usePreset = CheckBox(this).apply { text = "使用 iCam365 本地预设（保留全部广告位映射）" }; content.addView(usePreset)
-        presetInfo = label("", 13f)
-        label("广告渠道", 18f)
-        platform = Spinner(this).apply { adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, if (BuildConfig.FLAVOR == "gg") listOf("topon") else listOf("topon", "beizi")) }
-        content.addView(platform)
-        field("platformAppId", "渠道 appId", BuildConfig.platformAppId)
-        field("platformAppKey", "渠道 appKey（TopOn 必填）", BuildConfig.platformAppKey, true)
-        val defaults = mapOf(AdType.SPLASH to BuildConfig.splashId.ifBlank { com.tange.sdk.ad.launch.LaunchOptions().placementId }, AdType.INTERSTITIAL to BuildConfig.interstitialId, AdType.BANNER to BuildConfig.bannerId, AdType.NATIVE to BuildConfig.nativeId, AdType.REWARD_VIDEO to BuildConfig.rewardVideoId)
-        formats.forEach { (type, title) -> field(type.value, "$title 广告位（预设/后台填业务 adId，手动填渠道 ID）", defaults[type].orEmpty()) }
-        personalized = CheckBox(this).apply { text = "允许个性化广告" }; content.addView(personalized)
-        formats.forEach { (type, title) ->
-            val button = Button(this).apply {
-                text = "$title 示例"
-                isEnabled = TangeAds.isInitialized()
+        val account = field("手机号或邮箱").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS }
+        body.addView(row().apply {
+            addView(area,params(dp(80),dp(56)).apply { marginEnd = dp(12) })
+            addView(account,params(0,dp(56),1f))
+        },params().apply { topMargin = dp(30); bottomMargin = dp(16) })
+        val password = field("密码").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        body.addView(FrameLayout(this).apply {
+            password.setPadding(dp(14),0,dp(52),0)
+            addView(password,FrameLayout.LayoutParams(-1,dp(56)))
+            addView(ImageButton(this@MainActivity).apply {
+                setImageResource(android.R.drawable.ic_menu_view); setBackgroundColor(0); contentDescription = "显示或隐藏密码"
+                setColorFilter(secondary)
                 setOnClickListener {
-                    val id = DemoSession.placements[type]
-                    if (id.isNullOrBlank()) status.text = "未配置 $title 广告位"
-                    else startActivity(Intent(this@MainActivity, AdDemoActivity::class.java).putExtra("type", type.value).putExtra("placement", id))
+                    password.transformationMethod = if (password.transformationMethod == null) PasswordTransformationMethod.getInstance() else null
+                    password.setSelection(password.length())
+                }
+            },FrameLayout.LayoutParams(dp(48),dp(48),Gravity.END or Gravity.CENTER_VERTICAL))
+        })
+        val agreed = CheckBox(this).apply {
+            text = "我已阅读并同意"; textSize = 13f; isChecked = DemoPrivacy.accepted(context)
+            setOnClickListener {
+                if (!DemoPrivacy.accepted(context)) { isChecked = false; consent(this) }
+            }
+        }
+        body.addView(row().apply {
+            gravity = Gravity.CENTER
+            addView(agreed); addView(label("用户协议",13).apply { setTextColor(primary); setOnClickListener { policy(false) } })
+            addView(label(" 和 ",13))
+            addView(label("隐私政策",13).apply { setTextColor(primary); setOnClickListener { policy(true) } })
+        },params().apply { topMargin = dp(12) })
+        notice = label(error,14).apply { setTextColor(0xffba1a1a.toInt()) }
+        body.addView(notice)
+        fun submit(scan: Boolean) {
+            if (busy) return
+            if (!DemoPrivacy.accepted(this)) return consent(agreed)
+            if (!agreed.isChecked) { notice.text = "请先阅读并勾选用户协议和隐私政策"; return }
+            val name = account.text.toString().trim()
+            val code = area.text.toString().trim()
+            if (!scan && (name.isEmpty() || password.text.isEmpty())) { notice.text = "请输入手机号或邮箱及密码"; return }
+            if (!scan && !code.matches(Regex("[0-9]{1,4}"))) { notice.text = "区号无效"; return }
+            busy = true; notice.text = "正在登录…"
+            val done: (Result<DemoIdentity?>) -> Unit = { result ->
+                busy = false; notice.text = if (result.isFailure) "登录失败，请检查登录信息或网络" else ""
+                if (result.getOrNull() != null) { password.text.clear(); initialize(false) }
+            }
+            if (scan) host.scan(this,done) else host.login(name,password.text.toString(),code,done)
+        }
+        password.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+        password.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { submit(false); true } else false
+        }
+        body.addView(button("登录",true) { submit(false) })
+        body.addView(button("扫描调试二维码") { submit(true) })
+        body.addView(label("登录成功后安全保存身份，下次启动恢复登录",12,true))
+        if (!DemoPrivacy.accepted(this)) consent(agreed)
+    }
+    private fun initialize(restored: Boolean) {
+        val user = host.user ?: return
+        if (!DemoPrivacy.accepted(this) || busy) return
+        busy = true
+        page("")
+        body.addView(label("正在初始化",17,true))
+        TangeAds.setAdImpressionRecordingEnabled(application,true)
+        TangeAds.updateUserInfo(application,user.id,user.token)
+        fun finishInit(success: Boolean) {
+            if (isDestroyed || isFinishing || host.user !== user) return
+            ready = success; busy = false
+            status = if (success) "初始化成功" else "广告初始化失败，请重试"
+            if (success) DemoSession.appConfiguration = host.config
+            if (restored && success && TangeAds.isAdsEnabled(this)) TangeAds.showLaunch(this,LaunchOptions(),cold)
+            else home(0)
+        }
+        if (TangeAds.isInitialized()) { finishInit(DemoSession.appConfiguration == host.config); return }
+        val config = host.config
+        TangeAds.initialize(application,AdSdkOptions(appId = config.appId, packageName = config.packageName,
+            endpointOptions = config.endpointOptions, testMode = config.testMode, userId = user.id, token = user.token,
+            source = AdConfigSource.GlobalRemote()),object : AdInitStatusCallback {
+            override fun onSuccess(adsEnabled: Boolean) = finishInit(true)
+            override fun onNotStarted(reason: String) = finishInit(false)
+            override fun onFailure(message: String) = finishInit(false)
+        })
+    }
+
+    private fun logout(message: String = "") {
+        DemoHotStart.enable(false)
+        ready = false; releaseAds(); host.logout()
+        login(message)
+    }
+    private fun openConfiguration() {
+        cancelReturn()
+        configure.launch(Intent(this,AppConfigurationActivity::class.java))
+    }
+    private fun home(index: Int) {
+        val user = host.user ?: return
+        tab = index
+        page(if (index == 0) "设备列表" else "Tange 广告 SDK")
+        DemoHotStart.enable(ready)
+        icon("退出登录",android.R.drawable.ic_menu_revert) {
+            cancelReturn()
+            AlertDialog.Builder(this).setTitle("退出登录").setMessage("确定要退出当前账号吗？退出后需要重新登录。")
+                .setNegativeButton("取消",null).setPositiveButton("确认退出") { _,_ -> logout() }.show()
+        }
+        if (index == 1) icon("应用配置",android.R.drawable.ic_menu_manage) { openConfiguration() }
+        icon("第二原生广告",android.R.drawable.ic_menu_gallery,ready) { format(DemoFormat.NATIVE,"YOUR_ANDROID_NATIVE_ID") }
+        icon("诊断工具",android.R.drawable.ic_menu_preferences) {
+            cancelReturn(); DemoHotStart.enable(false)
+            TangeDiagnostics.show(this,host.scope + mapOf("userId" to user.id,"token" to user.token)) {
+                if (!isDestroyed && !isFinishing && host.user === user) home(index)
+            }
+        }
+        if (index == 0) devices() else adPage(user)
+        val tabs = row().apply { setBackgroundColor(0xffeef0fb.toInt()) }
+        for ((i,name) in listOf("设备","广告演示").withIndex()) {
+            val item = label(name,13,true)
+            item.isSelected = index == i
+            val drawable = getDrawable(if (i == 0) android.R.drawable.presence_video_online else android.R.drawable.ic_menu_slideshow)?.mutate()
+            drawable?.setTint(if (i == index) primary else secondary)
+            item.setCompoundDrawablesWithIntrinsicBounds(null,drawable,null,null)
+            if (i == index) { item.setTypeface(null,Typeface.BOLD); item.setTextColor(primary); item.background = shape(0xffdce4ff.toInt(),26) }
+            item.setOnClickListener { if (i != tab) home(i) }
+            tabs.addView(item,params(0,dp(58),1f).apply { setMargins(dp(16),dp(8),dp(16),dp(8)) })
+        }
+        root.addView(tabs)
+    }
+
+    private fun format(type: DemoFormat, id: String = "", mode: String = "") {
+        cancelReturn()
+        startActivity(Intent(this,AdFormatActivity::class.java)
+            .putExtra("format",type.name).putExtra("placement",id).putExtra("mode",mode))
+    }
+    private fun adPage(user: DemoIdentity) {
+        body.addView(label(user.nickname.ifBlank { "已登录 · ID ${user.id}" }))
+        body.addView(label("Flutter / Android / iOS 共用原生广告核心"))
+        body.addView(label("应用配置：\n${host.config.environment.label} · App ID ${host.config.appId}\n${host.config.packageName}"))
+        body.addView(label(status).apply { setTextIsSelectable(true) })
+        if (ready) body.addView(label("普通页面默认开启热启；屏蔽页面退出后自动恢复",14))
+        body.addView(CheckBox(this).apply {
+            text = "同意初始化广告 SDK 并请求测试广告"; isChecked = true; isEnabled = false
+        })
+        val local = host.local
+        val overseas = BuildConfig.FLAVOR == "gg"
+        val mixed = host.mixedPlacement()
+        body.addView(button("初始化",true) { initialize(false) }.enabledWhen(!ready))
+        body.addView(button("SDK 热启动广告 Demo") { startActivity(Intent(this,HotStartDemoActivity::class.java)) }.enabledWhen(ready))
+        body.addView(button("SDK 插屏广告 Demo") { format(DemoFormat.INTERSTITIAL,"YOUR_INTERSTITIAL_ID") }.enabledWhen(ready))
+        body.addView(button("激励视频演示") { format(DemoFormat.REWARD,"YOUR_ANDROID_REWARDED_ID") }.enabledWhen(ready && local && overseas))
+        body.addView(button("SDK 原生全屏开屏") { format(DemoFormat.LAUNCH,"YOUR_ANDROID_NATIVE_SPLASH_ID","full") }.enabledWhen(ready && local))
+        body.addView(button("SDK 默认启动页") { format(DemoFormat.LAUNCH,"YOUR_ANDROID_FLUTTER_SPLASH_ID","default") }.enabledWhen(ready && local))
+        body.addView(button("自定义布局（需支持嵌入式开屏）") { format(DemoFormat.LAUNCH,"YOUR_ANDROID_CUSTOM_SPLASH_ID","custom") }.enabledWhen(ready && local))
+        body.addView(button("开屏自渲染") {
+            if (mixed != null) TangeAds.showLaunch(this,LaunchOptions(placementId = mixed),manual)
+        }.enabledWhen(ready && mixed != null))
+        if (!local) body.addView(label("请在诊断工具中开启本地配置，即可使用激励视频和开屏演示。",14))
+        if (!overseas) body.addView(label("激励视频仅在海外版本提供。",14))
+    }
+
+    private fun devices() {
+        val current = visit
+        val total = label("0 台",14)
+        val header = row().apply {
+            addView(label("我的设备",22)); addView(total,params(0,-2,1f).apply { marginStart = dp(10) })
+            addView(label("下拉刷新",13))
+            setPadding(dp(18),0,dp(18),dp(8))
+        }
+        root.addView(header,1)
+        body.setPadding(dp(16),dp(8),dp(16),dp(24))
+        notice = label("正在加载设备…",14)
+        body.addView(notice)
+        val cards = column()
+        val more = button("加载更多设备") {}.apply { visibility = View.GONE }
+        body.addView(cards); body.addView(more)
+        val slot = FrameLayout(this)
+        val strip = FrameLayout(this)
+        body.addView(slot,params()); root.addView(strip,params(-1,dp(60)))
+        strip.visibility = if (ready) View.VISIBLE else View.GONE
+        var offset = 0
+        var fetching = false
+        fun load(start: Int) {
+            if (fetching) return
+            fetching = true; more.isEnabled = false
+            host.devices(start) { result ->
+                if (current != visit) return@devices
+                fetching = false; refresh.isRefreshing = false; more.isEnabled = true
+                if (result.exceptionOrNull() is LoginExpired) { logout("登录已失效，请重新登录"); return@devices }
+                val page = result.getOrNull()
+                if (page == null) { notice.text = "获取设备失败，请下拉重试"; notice.visibility = View.VISIBLE; return@devices }
+                if (start == 0) cards.removeAllViews()
+                offset = page.next; total.text = "${page.total} 台"
+                notice.text = when {
+                    page.incomplete -> "部分设备信息暂未更新，下拉可重试"
+                    page.total == 0 -> "暂无设备，下拉可刷新设备和广告"
+                    else -> ""
+                }
+                notice.visibility = if (notice.text.isEmpty()) View.GONE else View.VISIBLE
+                page.devices.forEach { device -> cards.addView(card(device,current)) }
+                more.visibility = if (offset in (start+1) until page.total) View.VISIBLE else View.GONE
+            }
+        }
+        fun refreshList() {
+            load(0)
+            if (!ready || !TangeAds.isAdsEnabled(this)) { strip.visibility = View.GONE; return }
+            releaseAds()
+            slot.post {
+                if (visit != current || slot.width <= 0) return@post
+                inline = TangeAds.showNativeAd(this,slot,null,NativeAdStyle.MEDIA_WITH_FOOTER) {}
+                banner = TangeAds.showBanner(this,strip,null) { event ->
+                    if (visit != current) return@showBanner
+                    val height = (event["height"] as? Number)?.toInt() ?: 0
+                    if (height > 0) strip.layoutParams = params(-1,dp(height))
+                    if (event["stage"] == "closed") strip.visibility = View.GONE
                 }
             }
-            demoButtons += button; content.addView(button)
         }
-        initializeButton.isEnabled = !TangeAds.isInitialized()
-        preset = DemoLocalConfig.load(this, platform.selectedItem.toString())
-        usePreset.isChecked = preset != null
-        remote.isChecked = preset == null
-        refreshPreset()
-        usePreset.setOnCheckedChangeListener { _, checked ->
-            if (checked) remote.isChecked = false
-            refreshPreset()
+        more.setOnClickListener { load(offset) }
+        refresh.isEnabled = true
+        refresh.setOnRefreshListener { if (!ready) initialize(false) else refreshList() }
+        refreshList()
+    }
+
+    private fun card(device: DeviceRow, current: Int) = column().apply {
+        background = shape(Color.WHITE,16); setPadding(dp(14),dp(12),dp(14),dp(12))
+        layoutParams = params().apply { bottomMargin = dp(16) }
+        addView(row().apply {
+            addView(label(device.name,18),params(0,-2,1f)); addView(label(device.connection,14))
+        })
+        addView(label(device.product + "  " + device.battery,14))
+        val cover = ImageView(context).apply {
+            setBackgroundColor(0xffecedf2.toInt()); scaleType = ImageView.ScaleType.CENTER_CROP
         }
-        remote.setOnCheckedChangeListener { _, checked ->
-            if (checked) usePreset.isChecked = false
-            refreshPreset()
+        addView(cover,params(-1,dp(162)))
+        cover.post { if (cover.width > 0) cover.layoutParams = params(-1,cover.width*9/16) }
+        if (device.cover.startsWith("https://")) pictures.execute {
+            val image = runCatching {
+                val url = URL(device.cover)
+                require(url.userInfo == null)
+                val request = url.openConnection() as HttpURLConnection
+                request.apply { connectTimeout = 8000; readTimeout = 8000; instanceFollowRedirects = false }
+                try { request.inputStream.use(BitmapFactory::decodeStream) } finally { request.disconnect() }
+            }.getOrNull()
+            if (image != null) runOnUiThread { if (visit == current) cover.setImageBitmap(image) }
         }
-        platform.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                preset = DemoLocalConfig.load(this@MainActivity, platform.selectedItem.toString())
-                refreshPreset()
+        addView(label("设备 ID  " + device.id,13))
+        setOnClickListener { if (tab == 0 && visit == current) detail(device) }
+    }
+
+    private fun detail(device: DeviceRow) {
+        cancelReturn()
+        val details = column().apply {
+            setPadding(dp(24),dp(14),dp(24),dp(24))
+            for ((name,value) in listOf("设备名称" to device.name,"设备 ID" to device.id,
+                "设备型号" to device.product.ifBlank { "暂无型号信息" },"设备归属" to device.owner,
+                "连接状态" to device.connection,"电量" to device.battery)) {
+                if (value.isEmpty()) continue
+                addView(label(name,17)); addView(label(value,14).apply { setTextIsSelectable(true) })
             }
-            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
-    }
-    override fun onResume() {
-        super.onResume()
-        renderAppConfiguration()
-    }
-    private fun renderAppConfiguration() {
-        val saved = DemoAppConfigurationStore(this).load()
-        val active = DemoSession.appConfiguration
-        appConfigurationInfo.text = if (TangeAds.isInitialized() && active != null && active != saved) {
-            "当前 SDK：\n${active.summary}\n\n已保存（重启生效）：\n${saved.summary}"
-        } else "应用配置：\n${saved.summary}"
-    }
-    private fun label(text: String, size: Float) = TextView(this).also { it.text = text; it.textSize = size; it.setPadding(0, 12, 0, 12); content.addView(it) }
-    private fun field(key: String, title: String, value: String, password: Boolean = false) {
-        label(title, 13f)
-        fields[key] = AutoCompleteTextView(this).apply {
-            setSingleLine(true); setText(value); hint = title
-            if (password) inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            content.addView(this)
-        }
-    }
-    private fun value(key: String) = fields.getValue(key).text.toString().trim()
-    private fun refreshPreset() {
-        val local = preset
-        usePreset.isEnabled = local != null
-        if (local == null) usePreset.isChecked = false
-        val selected = local?.global?.list?.firstOrNull()
-        val fromPreset = usePreset.isChecked && local != null
-        fields.getValue("platformAppId").apply { setText(selected?.appId.orEmpty()); isEnabled = !fromPreset && !remote.isChecked }
-        fields.getValue("platformAppKey").apply { setText(selected?.appKey.orEmpty()); isEnabled = !fromPreset && !remote.isChecked }
-        if (local == null && platform.selectedItem == "topon") {
-            fields.getValue("platformAppId").setText(BuildConfig.platformAppId)
-            fields.getValue("platformAppKey").setText(BuildConfig.platformAppKey)
-        }
-        val manualDefaults = mapOf(AdType.SPLASH to BuildConfig.splashId.ifBlank { com.tange.sdk.ad.launch.LaunchOptions().placementId }, AdType.INTERSTITIAL to BuildConfig.interstitialId,
-            AdType.BANNER to BuildConfig.bannerId, AdType.NATIVE to BuildConfig.nativeId, AdType.REWARD_VIDEO to BuildConfig.rewardVideoId)
-        formats.forEach { (type, _) ->
-            val entries = local?.placements(type).orEmpty()
-            val preferred = entries.firstOrNull { it.adId == local?.demoPlacements?.get(type.value) } ?: entries.firstOrNull()
-            val field = fields.getValue(type.value) as AutoCompleteTextView
-            field.setText(if (fromPreset || remote.isChecked) preferred?.adId.orEmpty()
-                else preferred?.thirdId ?: if (platform.selectedItem == "topon") manualDefaults[type].orEmpty() else "")
-            val choices = entries.mapNotNull { if (fromPreset || remote.isChecked) it.adId else it.thirdId }.distinct()
-            field.setAdapter(ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, choices))
-            field.setOnClickListener { if (choices.isNotEmpty()) field.showDropDown() }
-        }
-        presetInfo.text = if (fromPreset) {
-            val count = local.global.list.orEmpty().sumOf { it.list.orEmpty().size }
-            val missing = formats.filterKeys { local.placements(it).isEmpty() }.values.joinToString("、")
-            "${local.label}：已载入 $count 个映射。点击广告位输入框可选择。" +
-                if (missing.isEmpty()) "" else "\n原配置未提供：$missing。"
-        } else if (remote.isChecked) "后台模式：填写业务 adId，需后台为当前应用授权。" else "手动模式：使用渠道广告位 ID。"
-    }
-    private fun initializeSdk() {
-        if (!consent.isChecked) {
-            status.text = "请先确认已经完成隐私告知并取得同意"
-            return
-        }
-        initializeButton.isEnabled = false
-        status.text = "正在加载广告配置…"
-        initializeSdkFromConfiguration()
-    }
-    private fun initializeSdkFromConfiguration() {
-        try {
-            val appConfiguration = DemoAppConfigurationStore(this).load()
-            val ids = formats.keys.mapNotNull { type -> value(type.value).takeIf { it.isNotEmpty() }?.let { type to it } }.toMap()
-            require(remote.isChecked || ids.isNotEmpty()) { "至少填写一个广告位 ID" }
-            val source = if (remote.isChecked) AdConfigSource.GlobalRemote() else if (usePreset.isChecked) {
-                val local = requireNotNull(preset) { "未找到当前渠道的本地配置" }
-                ids.forEach { (type, id) -> require(local.placements(type).any { it.adId == id }) { "${formats[type]} 广告位不在本地配置中：$id" } }
-                AdConfigSource.Provided(local.configuration())
-            } else {
-                val placements = ids.map { (type, id) -> AdPlacement(adId = id, adType = type.value, thirdId = id, showIntervalMs = 0, loadTimeoutMs = 15000) }
-                AdConfigSource.Provided(AdConfiguration(
-                    TGADConfigEntity(globalAdSwitch = 1, coldStartAdSwitch = 1, hotStartAdSwitch = 1,
-                        list = listOf(AdPlatform(platform.selectedItem.toString(), value("platformAppId"), value("platformAppKey"), placements))),
-                    TGAdBean(list = ids.values.toList())
-                ))
-            }
-            val sceneMapping = if (usePreset.isChecked || remote.isChecked) preset?.scenePlacements else null
-            status.text = "正在加载配置并初始化…"
-            TangeAds.initialize(application, AdSdkOptions(
-                appId = appConfiguration.appId, source = source,
-                endpointOptions = appConfiguration.endpointOptions, packageName = appConfiguration.packageName,
-                testMode = appConfiguration.testMode, personalizedAds = personalized.isChecked,
-            ), object : AdInitCallback {
-                override fun onSuccess(adsEnabled: Boolean) {
-                    DemoSession.appConfiguration = appConfiguration
-                    DemoPrivacy.accept(application)
-                    DemoSession.placements = ids
-                    com.tange.sdk.demo.scenes.SceneCatalog.configure(ids, sceneMapping)
-                    if (isDestroyed) return
-                    renderAppConfiguration()
-                    status.text = if (adsEnabled) "SDK 初始化完成，选择广告场景" else "初始化完成，服务配置关闭了广告"
-                    demoButtons.forEach { it.isEnabled = adsEnabled }
-                }
-                override fun onFailure(message: String) {
-                    if (isDestroyed) return
-                    status.text = "初始化失败：$message"; initializeButton.isEnabled = true
-                }
+        val current = visit
+        val dialog = android.app.Dialog(this,android.R.style.Theme_Material_Light_NoActionBar)
+        deviceDialog = dialog
+        val screen = column().apply {
+            padSystemBars()
+            setBackgroundColor(0xfff8f9ff.toInt())
+            addView(label("‹  设备信息",22).apply {
+                setPadding(dp(20),dp(16),dp(16),dp(16))
+                setOnClickListener { dialog.dismiss() }
             })
-        } catch (e: Exception) { status.text = e.message; initializeButton.isEnabled = true }
+            addView(ScrollView(context).apply { addView(details) })
+        }
+        dialog.setContentView(screen)
+        dialog.setOnDismissListener {
+            deviceDialog = null
+            root.post {
+                if (current == visit && !isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+                    interstitial?.let(TangeAds::showInterstitial)
+            }
+        }
+        dialog.show()
+        if (ready) {
+            interstitial = TangeAds.createInterstitial(this,"YOUR_ANDROID_RETURN_INTERSTITIAL_ID") {}
+            interstitial?.let(TangeAds::loadInterstitial)
+        }
+    }
+
+    private fun cancelReturn() { interstitial?.let(TangeAds::releaseInterstitial); interstitial = null }
+    private fun releaseAds() {
+        cancelReturn()
+        inline?.let(TangeAds::releaseNativeAd); inline = null
+        banner?.let(TangeAds::releaseBanner); banner = null
+    }
+    override fun onPause() { inline?.setRefreshVisible(false); super.onPause() }
+    override fun onResume() { super.onResume(); inline?.setRefreshVisible(true) }
+    override fun onDestroy() {
+        visit++
+        deviceDialog?.dismiss()
+        releaseAds(); host.close(); pictures.shutdownNow()
+        super.onDestroy()
     }
 }
