@@ -169,7 +169,7 @@ PODS:
   - PTGOneAdSDK (1.0.9)
   - QuMengAdSDK (1.9.4.1)
   - SmartdigimktCNSDK (6.5.90)
-  - TangeNativeBinary (0.4.3-beta.1):
+  - TangeNativeBinary (1.0.3):
     - AdWangMaiSDK (= 8.1.0.1)
     - AnyThinkiOS (= 6.5.85)
     - AnyThinkLeyoAdapter (= 1.7.5)
@@ -362,7 +362,7 @@ SPEC CHECKSUMS:
   PTGOneAdSDK: 41967ddec42778d4b01f97047654aeeb1744b3b1
   QuMengAdSDK: 5b06e1c55468c8f9bf1a93c17f02e7a1c227e89d
   SmartdigimktCNSDK: 9defdfd702aa860dadeac51f91e8cbfcbee8b8d8
-  TangeNativeBinary: fc62751f43a25ef92bfcc54826f526ef0e4db1c6
+  TangeNativeBinary: c451a4c1b62a862b0f0c2e119a3590adf29b4d3f
   UBiXDaq: 437b1beac8b7fed0a639e77ba0fae7adc9390285
   UBiXMediationSDK: 41898b46d9e5f42ed6e87ae95d18e8bf1bfab891
   UBiXMerakSDK: a571927268cc489d76fdc17dd84cb90d8da666a1

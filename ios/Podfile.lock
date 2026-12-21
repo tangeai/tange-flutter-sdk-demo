@@ -175,7 +175,7 @@ PODS:
     - Flutter
     - FlutterMacOS
   - SmartdigimktCNSDK (6.5.90)
-  - tange_ads (0.4.3-beta.1):
+  - tange_ads (1.0.3):
     - AdWangMaiSDK (= 8.1.0.1)
     - AnyThinkiOS (= 6.5.85)
     - AnyThinkLeyoAdapter (= 1.7.5)
@@ -386,7 +386,7 @@ SPEC CHECKSUMS:
   QuMengAdSDK: 5b06e1c55468c8f9bf1a93c17f02e7a1c227e89d
   shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
   SmartdigimktCNSDK: 9defdfd702aa860dadeac51f91e8cbfcbee8b8d8
-  tange_ads: 2bb614164eea07a8780f42e0423ba78774d5eb57
+  tange_ads: f73609647cdcee1f0dc67256ee66f4f6c389db48
   UBiXDaq: 437b1beac8b7fed0a639e77ba0fae7adc9390285
   UBiXMediationSDK: 41898b46d9e5f42ed6e87ae95d18e8bf1bfab891
   UBiXMerakSDK: a571927268cc489d76fdc17dd84cb90d8da666a1

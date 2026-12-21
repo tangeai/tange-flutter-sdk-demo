@@ -344,10 +344,10 @@ packages:
     dependency: "direct main"
     description:
       name: tange_ads
-      sha256: "7f56cf5c2ea7f89650f087549aeb975f4fc476a5f63961255485a58b87b0637e"
+      sha256: a226f885e7beb6c84588019fbcb56a0a997d6001276dfa24909d59755953a334
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.3-beta.1"
+    version: "1.0.3"
   term_glyph:
     dependency: transitive
     description:

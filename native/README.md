@@ -1,6 +1,6 @@
 # Android 与 iOS 原生广告示例
 
-Android 和 iOS 通过 `TangeAds` 提供与 Flutter 同名的 36 个公开方法。示例使用 SDK `1.0.2-beta.1`，两个原生工程均可独立构建，无需安装 Flutter。
+Android 和 iOS 通过 `TangeAds` 提供与 Flutter 同名的 36 个公开方法。示例使用 SDK `1.0.3`，两个原生工程均可独立构建，无需安装 Flutter。
 
 首次启动默认使用测试环境、App ID `1553153` 和包名 `com.tange365.icam365`。同一设备安装相同包名的不同示例可能覆盖旧应用或因签名不同而无法安装。测试自有应用时请使用已登记的标识、签名和广告位。激励视频在海外版验证。
 

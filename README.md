@@ -1,6 +1,6 @@
 # Tange 广告 SDK 示例
 
-在 Android 和 iOS 上演示开屏、插屏、原生广告、横幅和海外激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 0.4.3-beta.1](https://pub.dev/packages/tange_ads/versions/0.4.3-beta.1)。
+在 Android 和 iOS 上演示开屏、插屏、原生广告、横幅和海外激励视频。示例从隐私同意与登录开始，展示如何在设备列表、页面返回和应用前后台切换时调用 SDK。Flutter 插件固定为 pub.dev 的 [tange_ads 1.0.3](https://pub.dev/packages/tange_ads/versions/1.0.3)。
 
 ## 选择接入方式
 
@@ -54,7 +54,7 @@ flutter run \
 
 ## 两个地区的 Release 构建
 
-根目录使用 pub.dev 的 `tange_ads 0.4.3-beta.1`。运行以下命令生成国内 APK 和 iOS App。
+根目录使用 pub.dev 的 `tange_ads 1.0.3`。运行以下命令生成国内 APK 和 iOS App。
 
 ```sh
 PUB_HOSTED_URL=https://pub.dev flutter pub get --enforce-lockfile
