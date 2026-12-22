@@ -59,7 +59,7 @@ internal class DemoHost(private val app: Application) {
 
     fun mixedPlacement(): String? = runCatching {
         if (!local) return null
-        val channel = if (BuildConfig.FLAVOR == "gg") "overseas" else "domestic"
+        val channel = if (BuildConfig.FLAVOR == "overseas") "overseas" else "domestic"
         val root = JSONObject(File(app.noBackupFilesDir, "tange-local-ad-config/local-ad-$channel.json").readText())
         root.optString("demoMixedSplashPlacementId").trim().takeIf { it.isNotEmpty() }?.let { return it }
         val networks = root.getJSONArray("platforms")

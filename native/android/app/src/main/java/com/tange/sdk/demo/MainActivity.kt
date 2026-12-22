@@ -338,7 +338,7 @@ class MainActivity : AppCompatActivity() {
             text = "同意初始化广告 SDK 并请求测试广告"; isChecked = true; isEnabled = false
         })
         val local = host.local
-        val overseas = BuildConfig.FLAVOR == "gg"
+        val overseas = BuildConfig.FLAVOR == "overseas"
         val mixed = host.mixedPlacement()
         body.addView(button("初始化",true) { initialize(false) }.enabledWhen(!ready))
         body.addView(button("SDK 热启动广告 Demo") { startActivity(Intent(this,HotStartDemoActivity::class.java)) }.enabledWhen(ready))

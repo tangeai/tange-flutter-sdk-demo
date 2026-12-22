@@ -7,7 +7,8 @@ if (rootProject.file('demo.properties').exists()) rootProject.file('demo.propert
 def demoValue = { String flavor, String key, String fallback = '' ->
     demo.getProperty("${flavor}.${key}", demo.getProperty(key, fallback))
 }
-def configureDemo = { flavor, String name ->
+def configureDemo = { flavor ->
+    def name = flavor.name
     // Generic format demos can still supply their own IDs; startup IDs live in the SDK.
     ['platformAppId', 'platformAppKey', 'splashId', 'interstitialId', 'bannerId', 'nativeId', 'rewardVideoId'].each { key ->
         def value = demoValue(name, key)
@@ -37,13 +38,13 @@ android {
     }
     flavorDimensions 'special'
     productFlavors {
-        full { dimension 'special'; configureDemo(delegate, 'full') }
-        gg { dimension 'special'; configureDemo(delegate, 'gg') }
+        chinaMainland { dimension 'special'; configureDemo(delegate) }
+        overseas { dimension 'special'; configureDemo(delegate) }
     }
     // Local customer presets are bundled only into the Demo APK, never an SDK AAR.
     sourceSets {
-        full.assets.srcDir rootProject.file('demo-config/full')
-        gg.assets.srcDir rootProject.file('demo-config/gg')
+        chinaMainland.assets.srcDir rootProject.file('demo-config/chinaMainland')
+        overseas.assets.srcDir rootProject.file('demo-config/overseas')
     }
     buildTypes {
         debug { minifyEnabled false }
@@ -61,8 +62,8 @@ android {
     }
 }
 dependencies {
-    fullImplementation "com.tange.ai:shell_ad_chinaMainland:${project.version}"
-    ggImplementation "com.tange.ai:shell_ad_overseas:${project.version}"
+    chinaMainlandImplementation "com.tange.ai:shell_ad_chinaMainland:${project.version}"
+    overseasImplementation "com.tange.ai:shell_ad_overseas:${project.version}"
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'com.google.code.gson:gson:2.10.1'

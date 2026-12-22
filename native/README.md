@@ -16,10 +16,10 @@ Android 和 iOS 通过 `TangeAds` 提供与 Flutter 同名的 36 个公开方法
 
 ```sh
 cd native/android
-./gradlew :app:assembleFullDebug :app:assembleGgDebug
+./gradlew :app:assembleChinaMainlandDebug :app:assembleOverseasDebug
 ```
 
-`full` 对应中国大陆，`gg` 对应海外。APK 位于 `app/build/outputs/apk/{full,gg}/debug/`。可用 `-PdemoApplicationId=com.example.adsdemo` 指定其他安装包名，需同步确认广告后台登记信息。
+在 Android Studio 的 Build Variants 中，中国大陆版选择 `chinaMainlandDebug`，海外版选择 `overseasDebug`。APK 位于 `app/build/outputs/apk/{chinaMainland,overseas}/debug/`。可用 `-PdemoApplicationId=com.example.adsdemo` 指定其他安装包名，需同步确认广告后台登记信息。
 
 ## iOS
 
