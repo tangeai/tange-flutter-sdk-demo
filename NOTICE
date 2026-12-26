@@ -1,0 +1,16 @@
+Tange Flutter SDK Demo
+Copyright 2026 Shenzhen Tange AI Technology Co., Ltd. (Tange AI)
+
+This repository is distributed under the Apache License, Version 2.0
+(see the root LICENSE file).
+
+Historical & Third-Party License Notes:
+- LICENSES/tange-example-BSD-3-Clause.txt is preserved unmodified for
+  historical reference regarding shared example code originating from the
+  Tange Flutter SDK example directory (Copyright (c) 2026, tange.ai and
+  contributors, BSD 3-Clause License).
+- Referenced SDK packages (such as tange_ads / tange_ads_overseas) and
+  third-party ad platform dependencies remain governed by their respective
+  license terms.
+- Brand names, logos, icons, and launch screen assets (including iCam365
+  and Tange AI trademarks) remain the property of their respective owners.
